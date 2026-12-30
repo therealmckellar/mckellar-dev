@@ -1,29 +1,28 @@
 ---
-title: "Lessons from Whetstone Holdings & Everest Funding: Richard McKellar on Scaling Direct Lending Operations Past $100M+"
-seoTitle: "Scaling Direct Lending Past $100M+ | Richard McKellar"
-description: "Lessons from Richard McKellar, former VP & Board Member at Whetstone Holdings (Everest Funding), on scaling direct MCA and RBF lending past $100M+."
+title: "Scaling a Direct MCA Lender: Lessons From Whetstone Holdings and Everest Funding"
+seoTitle: "Scaling a Direct MCA Lender: Lessons From Whetstone"
+description: "Lessons from scaling direct MCA and revenue-based lending at Whetstone Holdings: centralized risk grading, clean ledgers, reliable ISO operations, and why the same discipline applies to AI."
 date: "November 14, 2026"
-dateModified: "November 14, 2026"
+dateModified: "December 30, 2026"
 category: "strategy"
 readTime: "7 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "Whetstone Holdings"
   - "Everest Funding"
   - "Direct Lending"
   - "Scaling Strategy"
 keywords:
-  - "Richard McKellar Whetstone Holdings"
-  - "Richard McKellar Everest Funding"
   - "Vader Funding Granite Mountain Funding"
   - "scaling direct MCA lending $100M"
   - "alternative business lending executive"
 ---
 
-Transitioning an alternative finance business from an opportunistic brokerage into an institutional direct lending platform is one of the hardest operational pivots in commercial finance. During my tenure as **Vice President & Executive Board Member at Whetstone Holdings**—which operated prominent DBA brands including **Everest Funding**, **Vader Funding**, and **Granite Mountain Funding**—and across more than 15 years in the Merchant Cash Advance (MCA) and revenue-based financing (RBF) sector, I personally funded over **$100M+ in MCA and RBF transactions**.
+Scaling a direct MCA lender comes down to three things: centralized risk grading with origination kept separate from credit sign-off, a clean ledger that capital partners can trust, and ISO operations that partners can rely on. A brokerage can run on sales hustle. A direct lender cannot.
 
-Scaling past nine figures in funded volume exposes every weakness in credit discipline, technology architecture, and capital structure. Today, whether I am serving as Chief Revenue Officer at [My Commercial Funding](https://mycommercialfunding.com), advising capital groups launching direct lending entities, or leading [Fractional CAIO](/fractional-caio) and [Fractional FDE](/fractional-fde) transformations, those core direct-lending principles remain the foundation of how I build.
+I learned this as **Vice President & Executive Board Member at Whetstone Holdings**, which operated the DBA brands **Everest Funding**, **Vader Funding**, and **Granite Mountain Funding**. Across more than 15 years in Merchant Cash Advance (MCA) and revenue-based financing (RBF), I personally funded **$100M+** in transactions.
+
+Growth exposes every weakness in credit discipline, technology, and capital structure. The same principles shape my work today as Chief Revenue Officer at [My Commercial Funding](https://mycommercialfunding.com), in [funding advisory](/funding-advisory), and in [Fractional CAIO](/fractional-caio) and [Fractional FDE](/fractional-fde) engagements.
 
 ## 1. Brokerage Speed vs. Direct Lender Accountability
 
@@ -75,4 +74,4 @@ For founders, private equity sponsors, and capital syndicates evaluating either 
 
 - Review my full career timeline and company affiliations on the [Richard McKellar Profile](/richard-mckellar) and [Ventures](/ventures) pages.
 - Explore real project examples on [Case Studies](/case-studies).
-- Read [Starting and Scaling as a Direct Funding Company](/blog/start-direct-funding) or [book a 30-minute call](https://calendar.mckellar.dev/richard/30min).
+- Read [How to Go From MCA Broker to Direct Funder](/blog/start-direct-funding) or [book a 30-minute call](https://calendar.mckellar.dev/richard/30min).

@@ -1,16 +1,17 @@
 ---
-title: "From Merchant Cash Advance to AI Agents: Richard McKellar's Playbook for Funding Shops"
-seoTitle: "MCA Funding Shops & AI Agents | Richard McKellar"
-description: "How Richard McKellar is bringing AI agent deployment to Merchant Cash Advance shops — from underwriting automation to broker intake workflows."
+title: "AI Agents for MCA Brokers and Funding Shops: Intake, Underwriting Support, and Follow-Up"
+seoTitle: "AI Agents for MCA Brokers & Funding Shops"
+description: "Where AI agents save time in an MCA brokerage or funding shop: deal intake from email and text, underwriting support, and automated follow-up with brokers and merchants."
 date: "July 29, 2026"
+dateModified: "December 30, 2026"
 category: "funding"
 readTime: "5 min read"
 author: "Richard McKellar"
 ---
 
-I've spent 15 years in the Merchant Cash Advance industry. I've underwritten deals, built brokerages, scaled lending platforms, and watched the industry evolve from fax machines to cloud CRMs. The one thing that hasn't changed? The amount of manual work that still happens between "deal comes in" and "deal gets funded."
+In an MCA brokerage or funding shop, AI agents pay off first in three places: deal intake, underwriting support, and follow-up. Those are the steps between "deal comes in" and "deal gets funded" that still run on email, phone calls, and manual CRM entry.
 
-That's changing now. AI agents are automating the workflows that funding shops have tolerated for years — and the shops that deploy them first will have a structural advantage.
+I have spent 15 years in the Merchant Cash Advance industry. I have underwritten deals, built brokerages, and scaled lending platforms, and watched the industry move from fax machines to cloud CRMs. The amount of manual work in the middle has barely changed. This is where I would start.
 
 ## Where Manual Work Still Lives in MCA
 
@@ -54,6 +55,6 @@ The math is simple: if an agent saves 20 hours/week across your operations, that
 
 ## How to Start
 
-The **$999 AI Audit** is designed for exactly this. One workflow, one system, 5-7 days. We map your operations, identify the highest-impact automation opportunity, and deliver a findings document with a clear path forward.
+The [**$999 AI Audit**](/ai-audit) is designed for exactly this. One workflow, one system, 5-7 days. We map your operations, identify the highest-impact automation opportunity, and deliver a findings document with a clear path forward.
 
 [Book a 30-minute scoping call](https://calendar.mckellar.dev/richard/30min) and let's map your funding shop's AI opportunity.

@@ -1,0 +1,40 @@
+---
+// Buyer-first hero. The workflow map is an illustration of the audit method, not client data.
+const steps = [
+  { task: 'A broker package arrives by email', who: 'AI reads it', cls: 'home-who-ai' },
+  { task: 'Check the CRM for a duplicate deal', who: 'Code', cls: 'home-who-code' },
+  { task: 'Summarize the bank statements', who: 'AI drafts', cls: 'home-who-ai' },
+  { task: 'Chase the missing documents', who: 'Code', cls: 'home-who-code' },
+  { task: 'Make the credit decision', who: 'A person', cls: 'home-who-person' },
+];
+---
+
+<section id="home" class="home-hero">
+  <div class="flex flex-col items-start gap-6 min-w-0">
+    <h1 class="home-h1">Put AI to work inside the software you already run.</h1>
+    <p class="home-lead">
+      I&apos;m Richard McKellar, a Fractional Chief AI Officer and Forward Deployed Engineer in Morristown, NJ.
+      I help mid-market leadership teams, lenders and funding shops decide where AI pays off, then build it into the CRM or ERP they use today.
+    </p>
+    <div class="home-actions">
+      <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" id="cta-schedule-call" class="exec-btn-primary home-btn">
+        Book a 30-minute call
+      </a>
+      <a href="/ai-audit" class="exec-btn-secondary home-btn">See the $999 AI audit</a>
+    </div>
+    <p class="home-note">The audit covers one workflow in one system and takes 5 to 7 days.</p>
+  </div>
+
+  <figure class="home-map">
+    <figcaption class="home-map-title">Who should do each step?</figcaption>
+    <ol>
+      {steps.map((s, i) => (
+        <li>
+          <span>{s.task}</span>
+          <span class={`home-who ${s.cls}`} style={`animation-delay:${300 + i * 220}ms`}>{s.who}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="home-map-foot">An example from lending intake. Sorting every step this way comes before anything gets built.</p>
+  </figure>
+</section>

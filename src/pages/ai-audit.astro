@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/services.css';
+
+const faqs = [
+  {
+    question: "What does the $999 AI Audit cover?",
+    answer:
+      "One priority workflow inside one system you already use, reviewed over 5–7 business days. Examples include deal intake into Salesforce, quoting in spreadsheets or an ERP, and invoice processing in NetSuite.",
+  },
+  {
+    question: "What do I receive at the end?",
+    answer:
+      "A written findings document that maps where the workflow loses time and recommends the next step: Fractional CAIO, Fractional FDE, or Capital & Advisory.",
+  },
+  {
+    question: "Do we have to replace our software?",
+    answer:
+      "No. The audit looks at the workflow inside the system you run today, and Richard McKellar's builds connect to existing tools rather than migrating you off them.",
+  },
+  {
+    question: "Does the $999 include building the fix?",
+    answer:
+      "No. The audit is a diagnostic. Building is a separate Fractional FDE engagement, and strategy and governance work is a separate Fractional CAIO engagement.",
+  },
+];
+
+const faqSchema = {
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+  })),
+};
+
+const serviceSchema = {
+  "@type": "Service",
+  "name": "$999 AI Audit",
+  "serviceType": "Single-workflow AI diagnostic",
+  "url": "https://mckellar.dev/ai-audit",
+  "areaServed": ["New Jersey", "New York City", "Florida", "Connecticut", "Massachusetts", "Maryland"],
+  "description":
+    "A diagnostic of one workflow inside one system over 5–7 business days, with a written findings document, by Richard McKellar in Morristown, NJ.",
+  "offers": {
+    "@type": "Offer",
+    "price": "999",
+    "priceCurrency": "USD",
+    "url": "https://mckellar.dev/ai-audit",
+  },
+};
+---
+
+<BaseLayout
+  title="$999 AI Audit: One Workflow, 5–7 Days | McKellar"
+  description="A $999 AI audit by Richard McKellar: one workflow in one system, reviewed in 5–7 business days, with written findings and a recommended next step."
+  canonicalPath="/ai-audit"
+  breadcrumbs={[
+    { name: "Richard McKellar", path: "/" },
+    { name: "$999 AI Audit", path: "/ai-audit" },
+  ]}
+  serviceSchema={serviceSchema}
+  faqSchema={faqSchema}
+>
+  <div class="svc animate-fade-in">
+    <section class="svc-hero">
+      <div>
+        <h1>The $999 AI Audit</h1>
+        <p class="svc-lead">Pick the workflow that costs your team the most time. <a href="/richard-mckellar" class="svc-inline">Richard McKellar</a> maps it and tells you in writing what to do about it, before you commit to a bigger project.</p>
+        <div class="svc-actions">
+          <button type="button" data-inquiry-subject="$999 AI Audit Inquiry" data-inquiry-source="ai-audit-hero" class="exec-btn-primary">Request the $999 AI Audit</button>
+          <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="svc-link">Book a 30-min call</a>
+        </div>
+      </div>
+      <dl class="svc-sheet">
+        <div>
+          <dt>Who it’s for</dt>
+          <dd>Leadership teams that want concrete evidence before starting a quarter-long AI initiative.</dd>
+        </div>
+        <div>
+          <dt>What you get</dt>
+          <dd>A written findings document: where the workflow loses time, the highest-impact opportunity and the recommended path.</dd>
+        </div>
+        <div>
+          <dt>Price</dt>
+          <dd>$999.</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>5–7 business days.</dd>
+        </div>
+        <div>
+          <dt>Next step</dt>
+          <dd>Send a request naming the workflow and the system it runs in.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="svc-section">
+      <h2>Good workflows to bring</h2>
+      <ul class="svc-rows">
+        <li>
+          <h3>Deal or lead intake</h3>
+          Submissions arrive by email, form or portal and someone re-keys them into Salesforce or HubSpot.
+        </li>
+        <li>
+          <h3>Quoting</h3>
+          Quotes live in spreadsheets and get retyped into an ERP.
+        </li>
+        <li>
+          <h3>Invoice and order processing</h3>
+          Orders or invoices are checked line by line in NetSuite or a similar system.
+        </li>
+        <li>
+          <h3>Compliance reporting</h3>
+          Staff assemble recurring reports by hand from several tools.
+        </li>
+      </ul>
+    </section>
+
+    <section class="svc-section">
+      <h2>How it works</h2>
+      <ol class="exec-timeline">
+        <li class="exec-timeline-item">
+          <h3>Choose one workflow</h3>
+          <p class="svc-text">One workflow, one system. Keeping it narrow is what makes a 5–7 day turnaround possible.</p>
+        </li>
+        <li class="exec-timeline-item">
+          <h3>Map it end to end</h3>
+          <p class="svc-text">Where the work waits, what gets copied by hand, and which steps need rules, AI or a person’s judgment.</p>
+        </li>
+        <li class="exec-timeline-item">
+          <h3>Get the findings</h3>
+          <p class="svc-text">The written document recommends <a href="/fractional-caio" class="svc-inline">Fractional CAIO</a>, <a href="/fractional-fde" class="svc-inline">Fractional FDE</a> or <a href="/funding-advisory" class="svc-inline">Capital &amp; Advisory</a>.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="faq" class="svc-section">
+      <h2>Questions people ask first</h2>
+      <div class="exec-faq-list">
+        {faqs.map((faq, index) => (
+          <details class="exec-faq-item" open={index === 0}>
+            <summary class="exec-faq-trigger">{faq.question}</summary>
+            <div class="exec-faq-panel">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="svc-close">
+      <h2>Which workflow would you pick?</h2>
+      <p class="svc-text">Name it in your request. A sentence or two is enough to start.</p>
+      <div class="svc-actions">
+        <button type="button" data-inquiry-subject="$999 AI Audit Inquiry" data-inquiry-source="ai-audit-bottom" class="exec-btn-primary">Request the $999 AI Audit</button>
+        <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="svc-link">Book a 30-min call</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

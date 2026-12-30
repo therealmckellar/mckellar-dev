@@ -20,7 +20,7 @@ const Avatar: React.FC<AvatarProps> = ({ size = 'lg', className = '' }) => {
     >
       <div className="w-full h-full rounded-full bg-[var(--color-bg)] p-[2px] overflow-hidden">
         <img
-          src="/avatar.jpg"
+          src="/avatar-240.jpg"
           alt="Richard McKellar — Fractional Chief AI Officer and Commercial Funding Advisor in Morristown, NJ"
           width={144}
           height={144}

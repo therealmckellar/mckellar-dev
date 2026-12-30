@@ -1,0 +1,20 @@
+---
+const stages = [
+  { title: 'Talk it through', body: 'A 30-minute call about the workflow or decision in front of you.' },
+  { title: 'Map the work', body: 'We trace each step and sort it: AI, ordinary code, or a person.' },
+  { title: 'Run in shadow mode', body: 'The new workflow observes and drafts while your people keep doing the job and check its output.' },
+  { title: 'Go live and hand over', body: 'High-risk calls keep human sign-off. Your team gets the documentation and owns it.' },
+];
+---
+
+<section class="flex flex-col gap-8" aria-labelledby="process-h">
+  <h2 id="process-h" class="home-h2">How a build goes live</h2>
+  <ol class="home-steps">
+    {stages.map((s) => (
+      <li>
+        <h3 class="home-h3">{s.title}</h3>
+        <p>{s.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>

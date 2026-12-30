@@ -22,7 +22,7 @@ const counts = {
 
 const itemListSchema = {
   "@type": "ItemList",
-  "name": "Richard McKellar's Blog",
+  "name": "Articles on AI adoption and commercial funding by Richard McKellar",
   "numberOfItems": sortedPosts.length,
   "itemListElement": sortedPosts.map((post, idx) => ({
     "@type": "ListItem",
@@ -34,8 +34,8 @@ const itemListSchema = {
 ---
 
 <BaseLayout
-  title="Richard McKellar's Blog | AI & Commercial Funding"
-  description="Field notes by Richard McKellar on 90-day AI adoption, Fractional CAIO vs FDE builds, CRM integrations, and commercial lending in Morristown, NJ."
+  title="AI Adoption & MCA Funding Articles | Richard McKellar"
+  description="Practical guides on AI audits, adding AI agents to Salesforce, NetSuite and HubSpot, MCA underwriting automation, and going from broker to direct funder."
   canonicalPath="/blog"
   ogType="website"
   itemListSchema={itemListSchema}
@@ -60,10 +60,10 @@ const itemListSchema = {
         <div class="flex flex-col gap-2">
           <p class="exec-kicker">Articles &amp; Notes</p>
           <h1 class="font-display font-bold text-3xl sm:text-4xl text-on-surface leading-tight">
-            Richard McKellar&apos;s Blog
+            AI Adoption &amp; Commercial Funding Articles
           </h1>
           <p class="text-sm sm:text-base text-on-surface-muted max-w-2xl">
-            Practical notes on 90-day AI adoption, building AI into existing CRMs and ERPs, and scaling commercial funding shops past $100M+.
+            Practical notes by Richard McKellar on 90-day AI adoption, building AI into existing CRMs and ERPs, and running and scaling commercial funding shops.
           </p>
         </div>
 

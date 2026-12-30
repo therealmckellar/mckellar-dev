@@ -1,16 +1,17 @@
 ---
-title: "Deploying AI Into Existing Systems: A Field Guide for NetSuite, Salesforce, and HubSpot"
-seoTitle: "AI for NetSuite, Salesforce & HubSpot | Richard McKellar"
-description: "Richard McKellar explains how Fractional FDE deploys AI agents into NetSuite, Salesforce, HubSpot, and custom stacks — without rip-and-replace."
+title: "How to Add AI Agents to NetSuite, Salesforce, and HubSpot Without Replacing Them"
+seoTitle: "Add AI Agents to NetSuite, Salesforce & HubSpot"
+description: "How AI agents connect to NetSuite, Salesforce, HubSpot, and custom stacks through APIs and webhooks, and the shadow, supervised, production rollout that keeps people in control."
 date: "July 29, 2026"
+dateModified: "December 30, 2026"
 category: "ai"
 readTime: "6 min read"
 author: "Richard McKellar"
 ---
 
-The biggest misconception in AI adoption is that you need to rip out your existing systems and start over. You don't. The highest-ROI AI deployments happen on top of the tools you already use — NetSuite, Salesforce, HubSpot, custom REST APIs, and everything in between.
+You do not need to replace NetSuite, Salesforce, or HubSpot to use AI. Agents connect to the systems you already run through APIs, webhooks, and connectors, work alongside your existing workflows, and go live in three stages: shadow mode, supervised mode, then production.
 
-Here's how a Fractional FDE actually integrates AI into production systems.
+This guide covers what works in each system, how the agents connect, and how to roll them out without losing control. It is the approach I use in [Fractional FDE](/fractional-fde) engagements.
 
 ## The Principle: Build on What You Run
 
@@ -78,6 +79,6 @@ This graduated approach means you never lose control. The agent earns autonomy t
 
 ## Getting Started
 
-The $999 AI Audit covers one workflow in one system. We pick your highest-impact integration opportunity, map it end-to-end, and deliver a deployment plan with clear success metrics.
+The [$999 AI Audit](/ai-audit) covers one workflow in one system. We pick your highest-impact integration opportunity, map it end-to-end, and deliver a deployment plan with clear success metrics.
 
 [Book a scoping call](https://calendar.mckellar.dev/richard/30min) and let's find your first integration.

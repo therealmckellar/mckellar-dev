@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/services.css';
 
 const faqs = [
   {
@@ -15,7 +16,7 @@ const faqs = [
   {
     question: "How fast can we see measurable ROI with the C.A.P.™ Operating Model?",
     answer:
-      "Richard builds a prioritized 90-day AI operating plan with executive governance and financial decision gates from week one. Most organizations reach measurable, audited ROI within the initial 90-day C.A.P.™ cycle (Council → Align → Perform).",
+      "Richard builds a prioritized 90-day AI operating plan with executive governance and financial decision gates from week one. Each initiative is gated against a baseline, so you can judge the return during the first 90-day C.A.P.™ cycle (Council → Align → Perform).",
   },
   {
     question: "How is a Fractional CAIO different from hiring a full-time CAIO or general consultant?",
@@ -69,335 +70,120 @@ const serviceSchema = {
 ---
 
 <BaseLayout
-  title="Fractional Chief AI Officer | Richard McKellar (NJ)"
+  title="Fractional Chief AI Officer in New Jersey | McKellar"
   description="Work with Richard McKellar as your Fractional Chief AI Officer across NJ, NYC & the East Coast. 90-day AI operating plan & governance from $5K/cycle."
   canonicalPath="/fractional-caio"
   ogType="website"
   faqSchema={faqSchema}
   serviceSchema={serviceSchema}
 >
-  <div class="w-full flex flex-col gap-14 animate-fade-in">
-    <!-- Top Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
-      <a href="/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline no-underline">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Back to Home
-      </a>
-      <div class="flex items-center gap-3 text-xs font-mono">
-        <a href="/fractional-fde" class="text-on-surface-muted hover:text-on-surface no-underline">Fractional FDE</a>
-        <span class="text-on-surface-subtle">/</span>
-        <a href="/fractional-caio-vs-fde" class="text-on-surface-muted hover:text-on-surface no-underline">CAIO vs FDE</a>
-        <span class="text-on-surface-subtle">/</span>
-        <a href="/institute-for-ai-adoption" class="text-on-surface-muted hover:text-on-surface no-underline">Institute</a>
-      </div>
-    </div>
-
-    <!-- 1. Hero -->
-    <section class="exec-bento-card exec-grid-bg p-6 sm:p-10 flex flex-col items-center text-center gap-6">
-      <span class="exec-badge exec-badge-violet">AI Strategy · Governance · Measurable 90-Day ROI</span>
-      <h1 class="font-display font-bold text-3xl sm:text-5xl leading-[1.06] text-on-surface text-glow-primary max-w-3xl">
-        Fractional Chief AI Officer
-      </h1>
-      <p class="text-base sm:text-lg text-on-surface-muted max-w-2xl leading-relaxed">
-        Build a clear 90-day AI operating plan with executive governance, prioritized use cases, and CFO-defensible accountability — led by <a href="/richard-mckellar" class="text-accent font-semibold hover:underline no-underline">Richard McKellar</a> from Morristown, NJ, without hiring a full-time CAIO.
-      </p>
-
-      <div class="flex flex-wrap gap-3 justify-center">
-        <a
-          href="https://calendar.mckellar.dev/richard/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="exec-btn-primary no-underline"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          Schedule a 30-Min Call
-        </a>
-        <button
-          type="button"
-          data-inquiry-subject="Fractional Chief AI Officer Inquiry"
-          data-inquiry-source="fractional-caio-hero"
-          class="exec-btn-secondary"
-        >
-          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          Ask About Fractional CAIO
-        </button>
-      </div>
-
-      <div class="exec-telemetry-strip w-full mt-2">
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Timeline</span>
-          <span class="font-display font-bold text-lg text-on-surface">90-Day C.A.P.™</span>
-          <span class="text-[11px] text-on-surface-muted">Clear ROI inside quarter one</span>
-        </div>
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Pricing</span>
-          <span class="font-display font-bold text-lg text-on-surface">From $5,000 / Cycle</span>
-          <span class="text-[11px] text-on-surface-muted">Or $999 5–7 day AI Audit</span>
-        </div>
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Framework</span>
-          <span class="font-display font-bold text-lg text-on-surface">Institute Backed</span>
-          <span class="text-[11px] text-on-surface-muted">The Institute for AI Adoption</span>
-        </div>
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Service Area</span>
-          <span class="font-display font-bold text-lg text-on-surface">NJ · NYC · East Coast</span>
-          <span class="text-[11px] text-on-surface-muted">NJ, NYC, FL, CT, MA, MD</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. The Problem -->
-    <section class="flex flex-col gap-6">
+  <div class="svc animate-fade-in">
+    <section class="svc-hero">
       <div>
-        <p class="exec-kicker mb-1.5">The Diagnostic Gap</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Pressure to Act on AI Without a Clear Operating Plan
-        </h2>
-        <p class="text-sm text-on-surface-muted mt-1.5 max-w-2xl">
-          Most mid-market AI initiatives stall because there is no executive operating model, no clear ownership, and no way to defend ROI to finance.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-base text-on-surface mb-1.5">Stalled Pilots</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            AI pilots don't scale without a repeatable operating model and explicit decision rights across departments.
-          </p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-base text-on-surface mb-1.5">CFO &amp; Board Skepticism</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Without measurable financial baselines and decision gates, AI spend is treated as discretionary cost and cut.
-          </p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-base text-on-surface mb-1.5">Tool-First Priorities</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Teams chase flashy demos instead of high-leverage revenue, underwriting, and back-office bottlenecks.
-          </p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-base text-on-surface mb-1.5">Vendor &amp; Consultant Lock-In</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            General consultants hand over slide decks without transferring internal capability or technical ownership.
-          </p>
+        <h1>Fractional Chief AI Officer</h1>
+        <p class="svc-lead">A 90-day AI operating plan with executive governance, ranked use cases and numbers your CFO can check. Led by <a href="/richard-mckellar" class="svc-inline">Richard McKellar</a> from Morristown, NJ, without a full-time CAIO hire.</p>
+        <div class="svc-actions">
+          <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="exec-btn-primary">Book a 30-min call</a>
+          <button type="button" data-inquiry-subject="Fractional Chief AI Officer Inquiry" data-inquiry-source="fractional-caio-hero" class="svc-link">Send a message</button>
         </div>
       </div>
-    </section>
-
-    <!-- 3. The C.A.P. Operating Model -->
-    <section class="flex flex-col gap-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <dl class="svc-sheet">
         <div>
-          <p class="exec-kicker mb-1.5">Proprietary System</p>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-            The C.A.P.™ Operating Model: 90-Day Execution
-          </h2>
-          <p class="text-sm text-on-surface-muted mt-1.5 max-w-2xl">
-            Delivered in partnership with <a href="/institute-for-ai-adoption" class="text-accent hover:underline no-underline font-medium">The Institute for AI Adoption</a>, every engagement follows three structured 30-day phases.
-          </p>
+          <dt>Who it's for</dt>
+          <dd>Mid-market leadership teams: manufacturers and distributors, professional and financial services, PE-backed portfolio companies, family offices and commercial lenders.</dd>
         </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="exec-bento-card exec-bento-card-violet flex flex-col gap-2.5">
-          <span class="exec-badge exec-badge-violet w-fit">Days 1–30 · Council</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Stand Up the Executive AI Council</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Define decision rights, baseline current workflows, and ratify the governance, security, and vendor charter before deploying models.
-          </p>
-        </div>
-        <div class="exec-bento-card exec-bento-card-indigo flex flex-col gap-2.5">
-          <span class="exec-badge exec-badge-indigo w-fit">Days 31–60 · Align</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Prioritize the Value Roadmap</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Score candidate use cases by margin impact, feasibility, and stack readiness. Lock owners, KPIs, and CFO decision gates.
-          </p>
-        </div>
-        <div class="exec-bento-card exec-bento-card-emerald flex flex-col gap-2.5">
-          <span class="exec-badge exec-badge-emerald w-fit">Days 61–90 · Perform</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Deploy, Measure &amp; Transfer</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Ship priority workflows (paired with <a href="/fractional-fde" class="text-accent hover:underline no-underline">Fractional FDE</a> execution if needed), audit ROI, and transfer ownership internally.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. What's Included -->
-    <section class="flex flex-col gap-6">
-      <div>
-        <p class="exec-kicker mb-1.5">Executive Scope</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          A Full Chief AI Officer Function, Fractionally
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Executive AI Council</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">Stand up and chair the internal governance body with defined decision rights.</p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">90-Day AI Strategy &amp; Roadmap</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">Prioritized sequencing tied directly to EBITDA, throughput, and revenue impact.</p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Governance &amp; Risk Policy</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">Data boundaries, acceptable use, and vendor due diligence boards can approve.</p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Use-Case Prioritization</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">Separate true AI leverage from deterministic automation or human-only work.</p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Quarterly ROI Reviews</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">Board-ready metrics tracking hours saved, conversion lift, and payback periods.</p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Workforce Enablement</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">Playbooks and executive coaching so your operators own the capability long-term.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Who It's For (Crisp SVGs, ZERO emojis) -->
-    <section class="flex flex-col gap-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <p class="exec-kicker mb-1.5">Target Operators &amp; Geography</p>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-            Built for Mid-Market Leadership Teams
-          </h2>
+          <dt>What you get</dt>
+          <dd>An Executive AI Council, a governance and risk policy, a prioritized roadmap, ROI reviews and playbooks your team keeps.</dd>
         </div>
-        <span class="exec-badge exec-badge-indigo w-fit">Morristown NJ · NYC · FL · CT · MA · MD</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="link-row cursor-default">
-          <div class="link-row-icon text-accent">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="font-display font-semibold text-sm text-on-surface">Manufacturers &amp; Distributors</p>
-            <p class="text-xs text-on-surface-muted mt-0.5">Operationalizing AI across quoting, scheduling, ERP inventory, and back-office admin.</p>
-          </div>
+        <div>
+          <dt>Price</dt>
+          <dd>From $5,000 per 90-day cycle.</dd>
         </div>
-
-        <div class="link-row cursor-default">
-          <div class="link-row-icon text-accent">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="font-display font-semibold text-sm text-on-surface">Professional &amp; Financial Services</p>
-            <p class="text-xs text-on-surface-muted mt-0.5">Firms increasing partner and analyst leverage without bloating headcount.</p>
-          </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>90 days, in three 30-day phases.</dd>
         </div>
-
-        <div class="link-row cursor-default">
-          <div class="link-row-icon text-telemetry">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="font-display font-semibold text-sm text-on-surface">PE-Backed Portfolio Companies</p>
-            <p class="text-xs text-on-surface-muted mt-0.5">Portfolio companies accelerating value creation with clear governance and real cost savings.</p>
-          </div>
+        <div>
+          <dt>Next step</dt>
+          <dd>A 30-minute call. Not ready for a cycle? Start with the <a href="/ai-audit" class="svc-inline">$999 AI Audit</a>.</dd>
         </div>
-
-        <div class="link-row cursor-default">
-          <div class="link-row-icon text-gold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="font-display font-semibold text-sm text-on-surface">Family Offices &amp; Commercial Lenders</p>
-            <p class="text-xs text-on-surface-muted mt-0.5">Capital operators installing structured AI oversight across portfolio companies and underwriting.</p>
-          </div>
-        </div>
-      </div>
+      </dl>
     </section>
 
-    <!-- 6. Investment & Entry Paths -->
-    <section class="flex flex-col gap-6">
-      <div>
-        <p class="exec-kicker mb-1.5">Investment &amp; Entry Paths</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Transparent Pricing, Clear Outcomes
-        </h2>
-        <p class="text-sm text-on-surface-muted mt-1.5 max-w-2xl">
-          Fractional CAIO retainers start at <strong class="text-on-surface">$5,000 per 90-day cycle</strong>, or begin with a low-friction diagnostic audit.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="exec-bento-card flex flex-col gap-3">
-          <span class="exec-badge exec-badge-emerald w-fit">Low-Risk Start</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">$999 AI Audit</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            1 workflow in 1 core system reviewed over 5–7 days. You get a clear write-up recommending CAIO, FDE, or Capital Advisory.
-          </p>
-          <button
-            type="button"
-            data-inquiry-subject="$999 AI Audit Inquiry"
-            data-inquiry-source="fractional-caio-audit"
-            class="exec-btn-secondary mt-auto w-full"
-          >
-            Request $999 AI Audit
-          </button>
-        </div>
-
-        <div class="exec-bento-card exec-bento-card-violet flex flex-col gap-3">
-          <span class="exec-badge exec-badge-violet w-fit">Strategy Retainer</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Fractional CAIO — From $5K</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            90-day C.A.P.™ cycle covering your AI Council, practical governance, priority roadmap, and real ROI tracking.
-          </p>
-          <a
-            href="https://calendar.mckellar.dev/richard/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="exec-btn-primary mt-auto w-full no-underline"
-          >
-            Book a 30-Min Call
-          </a>
-        </div>
-
-        <div class="exec-bento-card exec-bento-card-indigo flex flex-col gap-3">
-          <span class="exec-badge exec-badge-indigo w-fit">Compare Models</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">CAIO vs Fractional FDE</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            Need hands-on engineering inside Salesforce, NetSuite, or HubSpot right away? Compare strategy vs. stack deployment.
-          </p>
-          <a href="/fractional-caio-vs-fde" class="exec-btn-secondary mt-auto w-full no-underline">
-            Compare CAIO vs FDE →
-          </a>
-        </div>
-      </div>
+    <section class="svc-section">
+      <h2>When this is the right call</h2>
+      <ul class="svc-rows">
+        <li>
+          <h3>Pilots that stall</h3>
+          AI pilots don't scale without a repeatable operating model and clear decision rights across departments.
+        </li>
+        <li>
+          <h3>A skeptical CFO or board</h3>
+          Without financial baselines and decision gates, AI spend looks discretionary and gets cut.
+        </li>
+        <li>
+          <h3>Tools chosen before problems</h3>
+          Teams chase demos instead of revenue, underwriting and back-office bottlenecks.
+        </li>
+        <li>
+          <h3>Advice nobody owns</h3>
+          Slide decks arrive, but no capability or technical ownership stays with your team.
+        </li>
+      </ul>
     </section>
 
-    <!-- 7. Visible FAQ Accordion (Matches faqSchema 1:1) -->
-    <section id="faq" class="flex flex-col gap-5">
-      <div>
-        <p class="exec-kicker mb-1.5">FAQ</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Fractional Chief AI Officer FAQs
-        </h2>
-      </div>
+    <section class="svc-section">
+      <h2>How the 90 days run</h2>
+      <p class="svc-text">The C.A.P.™ Operating Model, delivered with <a href="/institute-for-ai-adoption" class="svc-inline">The Institute for AI Adoption</a>.</p>
+      <ol class="exec-timeline">
+        <li class="exec-timeline-item">
+          <h3>Days 1–30: Council</h3>
+          <p class="svc-text">Set decision rights, baseline current workflows, and approve the governance, security and vendor charter before any model is deployed.</p>
+        </li>
+        <li class="exec-timeline-item">
+          <h3>Days 31–60: Align</h3>
+          <p class="svc-text">Score use cases by margin impact, feasibility and stack readiness. Assign owners, KPIs and CFO decision gates.</p>
+        </li>
+        <li class="exec-timeline-item">
+          <h3>Days 61–90: Perform</h3>
+          <p class="svc-text">Ship priority workflows (with <a href="/fractional-fde" class="svc-inline">Fractional FDE</a> engineering if needed), check ROI and hand ownership to your team.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="svc-section">
+      <h2>What you are buying</h2>
+      <ul class="svc-rows">
+        <li>
+          <h3>Executive AI Council</h3>
+          Stood up and chaired, with defined decision rights.
+        </li>
+        <li>
+          <h3>90-day strategy and roadmap</h3>
+          Sequenced by EBITDA, throughput and revenue impact.
+        </li>
+        <li>
+          <h3>Governance and risk policy</h3>
+          Data boundaries, acceptable use and vendor due diligence a board can approve.
+        </li>
+        <li>
+          <h3>Use-case prioritization</h3>
+          What needs AI, what needs plain automation and what stays with people.
+        </li>
+        <li>
+          <h3>Quarterly ROI reviews</h3>
+          Board-ready tracking of hours saved, conversion lift and payback.
+        </li>
+        <li>
+          <h3>Team enablement</h3>
+          Playbooks and executive coaching so your operators own it.
+        </li>
+      </ul>
+    </section>
+
+    <section id="faq" class="svc-section">
+      <h2>Questions people ask first</h2>
       <div class="exec-faq-list">
         {faqs.map((faq, index) => (
           <details class="exec-faq-item" open={index === 0}>
@@ -408,31 +194,12 @@ const serviceSchema = {
       </div>
     </section>
 
-    <!-- 8. Final CTA -->
-    <section class="exec-bento-card exec-bento-card-violet p-6 sm:p-8 flex flex-col items-center text-center gap-4">
-      <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-        Put a Chief AI Officer in the Room — Fractionally.
-      </h2>
-      <p class="text-sm text-on-surface-muted max-w-xl">
-        Book a 30-minute call with Richard McKellar in Morristown, NJ (or over Zoom) and leave with a clear 90-day AI plan for your team.
-      </p>
-      <div class="flex flex-wrap gap-3 justify-center pt-1">
-        <a
-          href="https://calendar.mckellar.dev/richard/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="exec-btn-primary no-underline"
-        >
-          Book a 30-Min Call
-        </a>
-        <button
-          type="button"
-          data-inquiry-subject="Fractional Chief AI Officer Inquiry"
-          data-inquiry-source="fractional-caio-bottom"
-          class="exec-btn-secondary"
-        >
-          Send a Message
-        </button>
+    <section class="svc-close">
+      <h2>Bring the AI question your leadership team is stuck on</h2>
+      <p class="svc-text">Thirty minutes with Richard to work out whether a 90-day cycle, an engineering build or the audit fits.</p>
+      <div class="svc-actions">
+        <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="exec-btn-primary">Book a 30-min call</a>
+        <button type="button" data-inquiry-subject="Fractional Chief AI Officer Inquiry" data-inquiry-source="fractional-caio-bottom" class="svc-link">Send a message</button>
       </div>
     </section>
   </div>

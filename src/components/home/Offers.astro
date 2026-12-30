@@ -1,0 +1,77 @@
+---
+const offers = [
+  {
+    name: 'AI audit',
+    bestFor: 'Best for proof before you commit to anything bigger.',
+    points: ['One workflow inside one system', '5 to 7 days', 'Written findings that recommend the next step'],
+    price: '$999',
+    unit: 'one-time',
+    cta: 'Request the audit',
+    subject: '$999 AI Audit Inquiry',
+    source: 'home-offer-audit',
+    links: [{ label: 'What the audit covers', href: '/ai-audit' }, { label: 'Which path fits after it?', href: '/fractional-caio-vs-fde' }],
+  },
+  {
+    name: 'Fractional Chief AI Officer',
+    bestFor: 'Best for leadership teams that need a plan, clear ownership and a way to show finance the return.',
+    points: ['Executive AI Council and governance rules', 'A prioritized 90-day plan using the C.A.P.™ model', 'ROI reviews and training so your team owns it'],
+    price: 'From $5,000',
+    unit: 'per 90-day cycle',
+    cta: 'Ask about CAIO',
+    subject: 'Fractional Chief AI Officer Inquiry',
+    source: 'home-offer-caio',
+    links: [
+      { label: 'How Fractional CAIO works', href: '/fractional-caio' },
+      { label: 'The Institute for AI Adoption', href: '/institute-for-ai-adoption' },
+    ],
+  },
+  {
+    name: 'Fractional Forward Deployed Engineer',
+    bestFor: 'Best for teams that know which workflow hurts and need it built.',
+    points: ['Built into Salesforce, NetSuite, HubSpot, SAP or your lending CRM', 'Tested in shadow mode before it goes live', 'Documentation and handoff to your team'],
+    price: '$7,500 to $12,500',
+    unit: 'diagnostic, 2 to 4 weeks. Pilots and retainers are priced separately.',
+    cta: 'Ask about FDE',
+    subject: 'Fractional FDE Inquiry',
+    source: 'home-offer-fde',
+    links: [{ label: 'FDE engagements and pricing', href: '/fractional-fde' }],
+  },
+];
+---
+
+<section id="focus" class="flex flex-col gap-8" aria-labelledby="offers-h">
+  <div class="flex flex-col gap-3">
+    <h2 id="offers-h" class="home-h2">Three ways to start</h2>
+    <p class="home-sub">Prices are on the page so you can tell whether this fits before we talk.</p>
+  </div>
+
+  <div class="home-sheet">
+    {offers.map((o) => (
+      <article>
+        <div>
+          <h3 class="home-offer-name">{o.name}</h3>
+          <p class="mt-2">{o.bestFor}</p>
+        </div>
+        <div>
+          <ul class="home-points">
+            {o.points.map((p) => <li>{p}</li>)}
+          </ul>
+          <div class="flex flex-wrap gap-x-5 mt-2">
+            {o.links.map((l) => <a href={l.href} class="home-link">{l.label}</a>)}
+          </div>
+        </div>
+        <div class="home-price">
+          <p><strong>{o.price}</strong> <span>{o.unit}</span></p>
+          <button type="button" class="exec-btn-secondary home-btn w-full" data-inquiry-subject={o.subject} data-inquiry-source={o.source}>
+            {o.cta}
+          </button>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="home-sub">
+    Need team workshops instead?{' '}
+    <button type="button" class="home-link home-textbtn" data-inquiry-subject="Workforce AI Training Inquiry" data-inquiry-source="home-workforce-training">Ask about AI training</button>
+  </p>
+</section>

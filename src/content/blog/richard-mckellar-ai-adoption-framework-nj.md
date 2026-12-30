@@ -1,29 +1,28 @@
 ---
-title: "The C.A.P. Operating Model: Richard McKellar's 90-Day AI Adoption Framework for New Jersey & Mid-Market Organizations"
-seoTitle: "The 90-Day C.A.P. AI Model | Richard McKellar"
-description: "How Richard McKellar and The Institute for AI Adoption in Morristown, NJ run the 90-day C.A.P. Model (Council, Align, Perform) for measurable AI ROI."
+title: "A 90-Day AI Adoption Plan for Mid-Market Companies: The C.A.P. Operating Model"
+seoTitle: "90-Day AI Adoption Plan for Mid-Market Companies"
+description: "A 90-day AI adoption plan in three 30-day phases: stand up an AI council, prioritize use cases with finance, then deploy and measure. How the C.A.P. Operating Model works."
 date: "November 16, 2026"
-dateModified: "November 16, 2026"
+dateModified: "December 30, 2026"
 category: "ai"
 readTime: "7 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "The Institute for AI Adoption"
   - "C.A.P. Operating Model"
   - "Morristown NJ"
   - "AI Governance"
 keywords:
-  - "Richard McKellar AI adoption framework"
-  - "The Institute for AI Adoption Richard McKellar"
   - "C.A.P. Operating Model"
   - "AI consulting Morristown NJ"
   - "New Jersey enterprise AI governance"
 ---
 
-Mid-market operators across New Jersey, New York City, and the broader Tri-State corridor do not suffer from a shortage of AI enthusiasm. They suffer from an operating model deficit. Boards ask leadership teams what the AI strategy is; department heads experiment with disconnected tools; vendors pitch endless proofs-of-concept that look impressive in a conference room and die before touching production data.
+The C.A.P.™ Operating Model is a 90-day AI adoption plan in three 30-day phases. **Council:** set up an internal Executive AI Council and agree the governance rules. **Align:** pick the few workflows worth doing and give each a named owner and a target. **Perform:** deploy them in stages, measure against the baseline, and hand ownership to your own team.
 
-Through [The Institute for AI Adoption](/institute-for-ai-adoption) and my advisory practice at [mckellar.dev](/richard-mckellar), I built the **C.A.P.™ Operating Model** specifically to eliminate that pilot graveyard. Rather than treating AI as an isolated IT science project or a consulting slide deck, the framework runs in structured **90-day cycles** designed to lock executive governance, prioritize high-return workflows, and transfer operational ownership directly to internal teams.
+Mid-market companies rarely lack enthusiasm for AI. They lack an operating model. Boards ask what the AI strategy is, department heads try disconnected tools, and vendors pitch proofs of concept that never touch production data.
+
+I built C.A.P. through [The Institute for AI Adoption](/institute-for-ai-adoption) and my [Fractional CAIO](/fractional-caio) work to stop that pattern. It runs in 90-day cycles so that governance, priorities, and ownership are settled before money goes into tools.
 
 ## Why Traditional AI Rollouts Stall in Mid-Market Companies
 

@@ -1,0 +1,18 @@
+---
+interface Props {
+  faqs: { question: string; answer: string }[];
+}
+const { faqs } = Astro.props;
+---
+
+<section id="faq" class="home-split" aria-labelledby="faq-h">
+  <h2 id="faq-h" class="home-h2">Questions before you book</h2>
+  <div class="exec-faq-list min-w-0">
+    {faqs.map((faq, index) => (
+      <details class="exec-faq-item" open={index === 0}>
+        <summary class="exec-faq-trigger">{faq.question}</summary>
+        <div class="exec-faq-panel">{faq.answer}</div>
+      </details>
+    ))}
+  </div>
+</section>

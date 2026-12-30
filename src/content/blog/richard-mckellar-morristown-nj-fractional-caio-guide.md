@@ -1,29 +1,28 @@
 ---
-title: "Hiring a Fractional Chief AI Officer in Morristown, NJ & NYC: Richard McKellar's Mid-Market Buyer's Guide"
-seoTitle: "Hiring a Fractional CAIO in NJ & NYC | Richard McKellar"
-description: "A Morristown, NJ buyer's guide by Richard McKellar comparing Fractional CAIO, Fractional FDE, full-time hires, and the $999 AI Audit for NJ & NYC firms."
+title: "Fractional Chief AI Officer vs. Full-Time Hire vs. Consultancy: How to Choose"
+seoTitle: "Fractional Chief AI Officer vs Full-Time Hire: How to Choose"
+description: "How to decide between a fractional Chief AI Officer, a full-time hire, and a consultancy, what my engagements cost, and five questions to ask any fractional AI leader."
 date: "November 12, 2026"
-dateModified: "November 12, 2026"
+dateModified: "December 30, 2026"
 category: "strategy"
 readTime: "7 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "Morristown NJ"
   - "Fractional CAIO"
   - "New Jersey AI Consulting"
   - "NYC Fractional AI Executive"
 keywords:
-  - "Richard McKellar Morristown NJ"
   - "Fractional Chief AI Officer New Jersey"
   - "Fractional CAIO NYC Tri-State"
-  - "Richard McKellar AI consultant NJ"
   - "mid-market AI advisory NJ FL CT MA MD"
 ---
 
-Mid-market executives across **Morristown, Northern New Jersey, and New York City** face an acute leadership gap around artificial intelligence. Boards, private equity sponsors, and customers expect measurable AI progress, yet hiring a full-time Chief AI Officer or internal machine learning team typically costs **$150,000 to $300,000+ per year** before recruiting fees, ramp time, and tooling spend—with no guarantee the hire knows how to drive business-level P&L outcomes.
+A fractional Chief AI Officer makes sense when you need executive-level AI direction and governance but not a full-time executive. If you already know the bottleneck and need systems built, a forward deployed engineer is the better fit. If you are not sure which applies, start with a small fixed-price audit of one workflow.
 
-As a **Fractional Chief AI Officer (CAIO)** and **Fractional Forward Deployed Engineer (FDE)** operating out of **Morristown, NJ**, I work with mid-market operators across **New Jersey, New York, Connecticut, Massachusetts, Maryland, and Florida** who want executive accountability and production systems without bloated fixed headcount. Here is an objective guide to deciding which leadership model fits your organization.
+This guide compares the three common routes (a full-time hire, a management consultancy, and fractional leadership), sets out how my own engagements are priced, and lists five questions to ask any fractional AI leader before you sign.
+
+I work as a [Fractional Chief AI Officer](/fractional-caio) and [Fractional Forward Deployed Engineer](/fractional-fde) from Morristown, NJ, with mid-market companies across New Jersey, New York, Connecticut, Massachusetts, Maryland, and Florida.
 
 ## Three Common Paths—and Why Two of Them Usually Disappoint
 
@@ -50,7 +49,7 @@ Through [mckellar.dev](/richard-mckellar) and [The Institute for AI Adoption](/i
 
 ### Start with the $999 AI Audit When You Need Clarity Fast
 
-If your leadership team wants concrete evidence before launching a quarter-long initiative, start with the **$999 AI Audit**:
+If your leadership team wants concrete evidence before launching a quarter-long initiative, start with the [**$999 AI Audit**](/ai-audit):
 
 - **Scope:** 1 critical workflow inside 1 existing system (for example, deal intake into Salesforce, quoting in sheets/ERP, or invoice processing in NetSuite).
 - **Timeline:** 5–7 business days.

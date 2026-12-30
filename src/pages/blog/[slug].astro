@@ -32,9 +32,30 @@ const wordCount = (post.body || '')
   .trim()
   .split(/\s+/)
   .filter(Boolean).length;
-const headTitle = post.data.seoTitle
-  ? (post.data.seoTitle.includes('Richard McKellar') ? post.data.seoTitle : `${post.data.seoTitle} | Richard McKellar`)
-  : `${post.data.title} | Richard McKellar`;
+// The topic leads the <title>. The name is appended only when the whole title
+// still fits in roughly 60 characters, so the part a searcher reads is never cut.
+const BRAND_SUFFIX = ' | Richard McKellar';
+const baseTitle = post.data.seoTitle || post.data.title;
+const headTitle =
+  baseTitle.includes('Richard McKellar') || baseTitle.length + BRAND_SUFFIX.length > 60
+    ? baseTitle
+    : `${baseTitle}${BRAND_SUFFIX}`;
+
+// One next step per article, matched to its topic.
+const nextStep =
+  post.data.category === 'funding'
+    ? {
+        href: '/funding-advisory',
+        label: 'Funding Advisory',
+        heading: 'Building or scaling a funding shop?',
+        text: 'I advise brokerages, ISOs, and direct funders on setup, underwriting, CRM, and syndication.',
+      }
+    : {
+        href: '/ai-audit',
+        label: '$999 AI Audit',
+        heading: 'Want this mapped for your own business?',
+        text: 'The $999 AI Audit covers one workflow in one system and takes 5 to 7 days. You get a written findings document and a clear recommendation.',
+      };
 
 const relatedPosts = [...allPosts]
   .filter((p) => p.id !== post.id)
@@ -50,7 +71,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": post.data.title,
   "description": post.data.description,
-  "image": `${siteUrl}/og-image.png`,
+  "image": `${siteUrl}/og-image.jpg`,
   "datePublished": publishedIso,
   "dateModified": modifiedIso,
   "articleSection": meta.label,
@@ -110,7 +131,7 @@ const articleSchema = {
       <div class="flex items-center gap-3 text-xs font-mono">
         <a href="/richard-mckellar" class="text-on-surface-muted hover:text-on-surface no-underline">About Richard</a>
         <span class="text-on-surface-subtle">/</span>
-        <a href="/fractional-caio" class="text-on-surface-muted hover:text-on-surface no-underline">Fractional CAIO</a>
+        <a href={nextStep.href} class="text-on-surface-muted hover:text-on-surface no-underline">{nextStep.label}</a>
       </div>
     </div>
 
@@ -136,7 +157,7 @@ const articleSchema = {
         <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-on-surface-subtle">
           <div class="flex items-center gap-2.5">
             <img
-              src="/avatar.jpg"
+              src="/avatar-240.jpg"
               alt="Richard McKellar — Author"
               width="28"
               height="28"
@@ -169,13 +190,38 @@ const articleSchema = {
         <Content />
       </div>
 
+      <!-- Next step: one offer matched to the article topic -->
+      <aside
+        class="exec-bento-card p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        aria-label="Next step"
+        data-cta-location="blog-next-step"
+      >
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-display font-bold text-lg text-on-surface">{nextStep.heading}</h2>
+          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed max-w-xl">{nextStep.text}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+          <a
+            href="https://calendar.mckellar.dev/richard/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="exec-btn-primary !py-2 !px-3.5 !text-xs no-underline"
+          >
+            Book a 30-Min Call
+          </a>
+          <a href={nextStep.href} class="exec-btn-secondary !py-2 !px-3.5 !text-xs no-underline">
+            {nextStep.label}
+          </a>
+        </div>
+      </aside>
+
       <div class="rule my-2" />
 
       <!-- About the Author: Richard McKellar Executive Credential Card -->
-      <aside class="exec-bento-card exec-bento-card-indigo p-6 sm:p-7 flex flex-col gap-4" aria-label="About the Author">
+      <aside class="exec-bento-card exec-bento-card-indigo p-6 sm:p-7 flex flex-col gap-4" aria-label="About the Author" data-cta-location="blog-author-card">
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
           <img
-            src="/avatar.jpg"
+            src="/avatar-240.jpg"
             alt="Richard McKellar — Fractional Chief AI Officer & Commercial Funding Executive in Morristown, NJ"
             width="80"
             height="80"

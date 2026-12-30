@@ -8,6 +8,21 @@
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/richard-mckellar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/caio-vs-fde-comparison",
+      "destination": "/fractional-caio-vs-fde",
+      "permanent": true
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "/llms.txt",
+      "permanent": true
     }
   ],
   "rewrites": [

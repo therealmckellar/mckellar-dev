@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/services.css';
 
 const caseStudies = [
   {
+    kind: "Build pattern, client not named",
+    note: "These figures are not tied to a named client.",
     code: "CASE STUDY 01",
     badge: "AI Underwriting & MCA Triage",
     badgeClass: "exec-badge-indigo",
@@ -23,6 +26,8 @@ const caseStudies = [
     inquirySubject: "Case Study Inquiry — AI Underwriting & Triage",
   },
   {
+    kind: "Career track record",
+    note: "Volume and years are Richard’s career figures, not the result of one client project.",
     code: "CASE STUDY 02",
     badge: "Direct Lending Scale · $100M+",
     badgeClass: "exec-badge-gold",
@@ -43,6 +48,8 @@ const caseStudies = [
     inquirySubject: "Case Study Inquiry — Direct Lending & ISO Scaling",
   },
   {
+    kind: "Build pattern, client not named",
+    note: "These figures are not tied to a named client.",
     code: "CASE STUDY 03",
     badge: "Enterprise Stack FDE",
     badgeClass: "exec-badge-emerald",
@@ -63,6 +70,8 @@ const caseStudies = [
     inquirySubject: "Case Study Inquiry — Enterprise CRM/ERP Integration",
   },
   {
+    kind: "Engagement outline",
+    note: "This describes how an engagement runs. It is not a client result.",
     code: "CASE STUDY 04",
     badge: "90-Day C.A.P.™ Rollout",
     badgeClass: "exec-badge-violet",
@@ -106,7 +115,7 @@ const faqs = [
 const itemListSchema = {
   "@type": "ItemList",
   "@id": "https://mckellar.dev/case-studies#itemlist",
-  "name": "Richard McKellar — Operational Case Studies & Client Results",
+  "name": "Richard McKellar — Case Studies & Build Patterns",
   "numberOfItems": caseStudies.length,
   "itemListElement": caseStudies.map((cs, idx) => ({
     "@type": "ListItem",
@@ -135,10 +144,9 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Case Studies & Results | AI & Lending | Richard McKellar"
-  description="Real-world case studies from Richard McKellar: AI underwriting triage, $100M+ direct lending scale, NetSuite/Salesforce AI builds, and 90-day C.A.P. plans."
+  title="Case Studies | AI & Lending Work | Richard McKellar"
+  description="Work examples from Richard McKellar: AI underwriting triage, direct lending scale, NetSuite and Salesforce AI builds, and 90-day C.A.P. plans."
   canonicalPath="/case-studies"
-  keywords="Richard McKellar Case Studies, AI underwriting MCA case study, Whetstone Holdings $100M scaling, NetSuite Salesforce HubSpot AI integration, 90-day CAP Operating Model, Fractional FDE examples"
   breadcrumbs={[
     { name: "Richard McKellar", path: "/" },
     { name: "Case Studies", path: "/case-studies" },
@@ -146,58 +154,37 @@ const faqSchema = {
   itemListSchema={itemListSchema}
   faqSchema={faqSchema}
 >
-  <div class="w-full flex flex-col gap-12 sm:gap-16 animate-fade-in">
-    <!-- Top Nav Strip -->
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
-      <a
-        href="/richard-mckellar"
-        class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline no-underline transition-colors"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Richard McKellar Profile
-      </a>
-      <span class="exec-badge exec-badge-emerald">
-        Case Studies &amp; Results
-      </span>
-    </div>
-
-    <!-- 1. Hero -->
-    <section class="exec-bento-card exec-grid-bg p-6 sm:p-10 flex flex-col gap-5">
-      <p class="exec-kicker">Case Studies · mckellar.dev</p>
-      <h1 class="font-display font-bold text-[34px] sm:text-[48px] leading-[1.06] tracking-tight text-on-surface text-glow-primary max-w-4xl">
-        Case Studies &amp; Real-World Results
-      </h1>
-      <p class="text-base sm:text-lg text-on-surface-muted max-w-3xl leading-relaxed">
-        How <strong class="text-on-surface">Richard McKellar</strong> combines 15+ years of commercial lending experience ($100M+ personally funded) with practical AI strategy and hands-on engineering to save teams hours every week.
-      </p>
-      <div class="flex flex-wrap gap-3 pt-1">
-        <a
-          href="https://calendar.mckellar.dev/richard/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="exec-btn-primary"
-        >
-          Start With the $999 AI Audit
-        </a>
-        <button
-          type="button"
-          data-inquiry-subject="Case Study Discussion"
-          data-inquiry-source="case-studies-hero"
-          class="exec-btn-secondary"
-        >
-          Ask About a Similar Project
-        </button>
+  <div class="svc animate-fade-in">
+    <section class="svc-hero">
+      <div>
+        <h1>Case studies and build patterns</h1>
+        <p class="svc-lead">Where <a href="/richard-mckellar" class="svc-inline">Richard McKellar</a>’s lending background (15+ years, $100M+ personally funded) meets AI strategy and hands-on engineering. Each entry says whether it is career history, a build pattern or an engagement outline.</p>
+        <div class="svc-actions">
+          <a href="/ai-audit" class="exec-btn-primary">Start with the $999 AI Audit</a>
+          <button type="button" data-inquiry-subject="Case Study Discussion" data-inquiry-source="case-studies-hero" class="svc-link">Ask about a similar project</button>
+        </div>
       </div>
+      <dl class="svc-sheet">
+        <div>
+          <dt>Who it’s for</dt>
+          <dd>Commercial lenders and MCA shops, mid-market operators and PE-backed teams.</dd>
+        </div>
+        <div>
+          <dt>Entry offer</dt>
+          <dd>$999 AI Audit: one workflow in one system, with written findings.</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>5–7 business days.</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- 2. Four Detailed Case Studies -->
     <section class="flex flex-col gap-8">
       <div>
-        <p class="section-label mb-2">Examples</p>
         <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Projects, Builds &amp; Measured Results
+          Four examples
         </h2>
       </div>
 
@@ -206,7 +193,7 @@ const faqSchema = {
           <article class={`exec-bento-card ${cs.cardClass} flex flex-col gap-6 p-6 sm:p-8`}>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="font-mono text-xs font-bold tracking-widest text-on-surface-subtle">{cs.code}</span>
+                <span class="text-sm font-semibold text-on-surface">{cs.kind}</span>
                 <span class={`exec-badge ${cs.badgeClass}`}>{cs.badge}</span>
               </div>
               <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-subtle">
@@ -229,7 +216,7 @@ const faqSchema = {
               </div>
               <div class="glass-card rounded-xl p-5 flex flex-col gap-2">
                 <p class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400 font-semibold">
-                  What We Built
+                  The approach
                 </p>
                 <p class="text-sm text-on-surface-muted leading-relaxed">
                   {cs.architecture}
@@ -247,10 +234,12 @@ const faqSchema = {
               ))}
             </div>
 
+            <p class="text-sm text-on-surface-muted -mt-2">{cs.note}</p>
+
             <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[var(--color-border)]">
               <a
                 href={cs.relatedLink}
-                class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline no-underline inline-flex items-center gap-1.5"
+                class="svc-link gap-1.5"
               >
                 {cs.relatedLabel}
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -261,7 +250,7 @@ const faqSchema = {
                 type="button"
                 data-inquiry-subject={cs.inquirySubject}
                 data-inquiry-source={`case-study-${cs.code.toLowerCase().replace(/\s+/g, '-')}`}
-                class="exec-btn-secondary !py-2 !px-3.5 !text-xs"
+                class="exec-btn-secondary"
               >
                 Talk About a Similar Project
               </button>
@@ -274,9 +263,8 @@ const faqSchema = {
     <!-- 3. Rollout Process -->
     <section class="flex flex-col gap-6">
       <div>
-        <p class="section-label mb-2">How It Works</p>
         <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          How Every Build Goes Live Without Breaking Your Operations
+          How a build goes live without breaking your operations
         </h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -307,9 +295,8 @@ const faqSchema = {
     <!-- 4. FAQs -->
     <section class="flex flex-col gap-6">
       <div>
-        <p class="section-label mb-2">Questions &amp; Answers</p>
         <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Common Questions About Case Studies
+          Questions people ask first
         </h2>
       </div>
       <div class="exec-faq-list">
@@ -322,26 +309,12 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 5. Final CTA -->
-    <section class="exec-bento-card exec-bento-card-indigo flex flex-col items-center text-center gap-4 py-8 px-6">
-      <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-        Want to Map Out Your First 90 Days?
-      </h2>
-      <p class="text-sm text-on-surface-muted max-w-xl">
-        Start with the $999 AI Audit—1 workflow in 1 system over 5–7 days—or book a 30-minute call with Richard McKellar.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 pt-1">
-        <a
-          href="https://calendar.mckellar.dev/richard/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="exec-btn-primary"
-        >
-          Book a 30-Min Call
-        </a>
-        <a href="/fractional-caio-vs-fde" class="exec-btn-secondary">
-          Compare CAIO vs FDE →
-        </a>
+    <section class="svc-close">
+      <h2>Test one of your workflows first</h2>
+      <p class="svc-text">The audit covers one workflow in one system over 5–7 business days and ends with a written recommendation.</p>
+      <div class="svc-actions">
+        <a href="/ai-audit" class="exec-btn-primary">Start with the $999 AI Audit</a>
+        <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="svc-link">Book a 30-min call</a>
       </div>
     </section>
   </div>

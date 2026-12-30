@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const posts = [...allPosts]
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 3);
+---
+
+<section class="home-split" aria-labelledby="articles-h">
+  <div class="flex flex-col items-start gap-4">
+    <h2 id="articles-h" class="home-h2">Recent writing</h2>
+    <a href="/blog" class="home-link">All {allPosts.length} articles</a>
+  </div>
+  <ul class="home-rows">
+    {posts.map((post) => (
+      <li>
+        <h3 class="home-h3"><a href={`/blog/${post.id}`} class="home-title-link">{post.data.title}</a></h3>
+        <p>{post.data.readTime}, {post.data.date}</p>
+      </li>
+    ))}
+  </ul>
+</section>

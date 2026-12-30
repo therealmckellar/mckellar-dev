@@ -1,29 +1,28 @@
 ---
-title: "AI-Native Underwriting & Revenue Architecture at My Commercial Funding: Richard McKellar's Operator Playbook"
-seoTitle: "AI Underwriting at My Commercial Funding | Richard McKellar"
-description: "How Richard McKellar, CRO of My Commercial Funding, designs high-velocity MCA underwriting triage, ISO pipeline routing, and syndication operations."
+title: "MCA Revenue Operations: Deal Intake, ISO Routing, Renewals, and Syndication"
+seoTitle: "MCA Revenue Operations: Intake, ISO Routing & Renewals"
+description: "Where an MCA funding platform loses margin between application and funding, and how AI-assisted intake, bank statement triage, ISO status updates, and renewal tracking help."
 date: "November 15, 2026"
-dateModified: "November 15, 2026"
+dateModified: "December 30, 2026"
 category: "funding"
 readTime: "7 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "My Commercial Funding"
   - "Merchant Cash Advance"
   - "MCA Underwriting"
   - "ISO Channel Strategy"
 keywords:
-  - "Richard McKellar My Commercial Funding"
-  - "My Commercial Funding CRO Richard McKellar"
   - "MCA underwriting automation"
   - "commercial lending revenue operations"
   - "ISO pipeline routing AI"
 ---
 
-In commercial lending and the Merchant Cash Advance (MCA) sector, revenue velocity is inseparable from operational accuracy. Over more than 15 years in alternative business finance—and after personally funding more than **$100M+ in MCA and revenue-based financing (RBF) transactions**—one lesson has held true across every market cycle: capital alone does not build a durable funding platform. Execution speed, underwriting discipline, and transparent partner operations decide who compounds and who stalls.
+Most MCA platforms lose margin between application intake and funding, in four places: unstructured deal packages, slow underwriting triage, poor feedback to ISO partners, and renewals and commissions tracked in spreadsheets. AI-assisted intake, document triage, ISO status updates, and renewal tracking address them, with underwriters keeping the credit decision.
 
-In my current role as **Chief Revenue Officer (CRO)** at [My Commercial Funding](https://mycommercialfunding.com), I oversee sales pipelines, commission systems, renewal cycles, and syndication network operations. Across the industry, the single highest-leverage transformation underway today is embedding context-aware AI workflows directly into the deal lifecycle—without stripping away human underwriting judgment.
+I have spent more than 15 years in alternative business finance and personally funded **$100M+ in MCA and revenue-based financing (RBF) transactions**. Capital alone does not build a durable funding platform. Execution speed, underwriting discipline, and transparent partner operations decide who compounds and who stalls.
+
+As **Chief Revenue Officer (CRO)** at [My Commercial Funding](https://mycommercialfunding.com), I oversee sales pipelines, commission systems, renewal cycles, and syndication network operations. This is how I think about the deal lifecycle.
 
 ## The Structural Bottlenecks in Traditional MCA Operations
 
@@ -77,5 +76,5 @@ The exact workflow patterns required to run high-velocity MCA operations—unstr
 If you are building or scaling a commercial funding platform, evaluating your underwriting stack, or looking to automate manual intake and CRM workflows without replacing your core systems:
 
 - Explore my full background on the [Richard McKellar Profile](/richard-mckellar) and [Ventures](/ventures) pages.
-- Read [From Merchant Cash Advance to AI Agents](/blog/mca-to-ai-agents) and [CRM Setup and Buildout for MCA Operations](/blog/crm-setup-buildout).
+- Read [AI Agents for MCA Brokers and Funding Shops](/blog/mca-to-ai-agents) and [MCA CRM Setup](/blog/crm-setup-buildout).
 - [Schedule a 30-minute scoping call](https://calendar.mckellar.dev/richard/30min) or submit an inquiry on [mckellar.dev](/case-studies) to review your lending or AI deployment roadmap.

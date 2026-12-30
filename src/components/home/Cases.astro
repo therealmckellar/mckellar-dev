@@ -1,0 +1,23 @@
+---
+// Titles and summaries follow /case-studies. Outcome figures stay on that page.
+const cases = [
+  { title: 'Underwriting and document triage for commercial lending and MCA shops', body: 'Intake agents on the existing CRM that summarize broker packages for review.' },
+  { title: 'AI integrations across NetSuite, Salesforce and HubSpot', body: 'Connecting the systems already in use, with no platform migration.' },
+  { title: 'A 90-day C.A.P.™ rollout for mid-market and PE portfolio teams', body: 'Council, align, perform, then hand the playbook to internal staff.' },
+];
+---
+
+<section class="home-split" aria-labelledby="cases-h">
+  <div class="flex flex-col items-start gap-4">
+    <h2 id="cases-h" class="home-h2">What the work looks like</h2>
+    <a href="/case-studies" class="home-link">Read the case studies</a>
+  </div>
+  <ul class="home-rows">
+    {cases.map((c) => (
+      <li>
+        <h3 class="home-h3">{c.title}</h3>
+        <p>{c.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>

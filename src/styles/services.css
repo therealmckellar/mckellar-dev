@@ -1,0 +1,203 @@
+/* Service pages: the offer summarised as a term sheet beside the headline. */
+.svc {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.svc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .svc-hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 3rem;
+  }
+}
+
+.svc h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+.svc h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.2;
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+.svc h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-on-surface);
+}
+
+.svc-lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-on-surface-muted);
+}
+.svc-text {
+  max-width: 40rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-on-surface-muted);
+}
+
+.svc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+.svc .exec-btn-primary,
+.svc .exec-btn-secondary {
+  min-height: 2.75rem;
+  text-align: center;
+}
+.svc :focus-visible {
+  outline: 2px solid var(--badge-indigo-text);
+  outline-offset: 2px;
+}
+
+/* Inline links in running text, and standalone 44px links. */
+.svc a.svc-inline {
+  color: var(--badge-indigo-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.svc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--badge-indigo-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.svc-sheet {
+  margin: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 0.25rem 0.25rem 1rem 1rem;
+  box-shadow: var(--card-shadow);
+  padding: 0.25rem 1.25rem;
+}
+.svc-sheet-gold {
+  border-top-color: var(--color-secondary);
+}
+.svc-sheet > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  padding: 0.9rem 0;
+}
+.svc-sheet > div + div {
+  border-top: 1px solid var(--color-border);
+}
+@media (min-width: 640px) {
+  .svc-sheet > div {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+.svc-sheet dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-on-surface-muted);
+}
+.svc-sheet dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-on-surface);
+}
+
+.svc-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Ruled list: one item per row, no card chrome. */
+.svc-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .svc-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.svc-rows > li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border-strong);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-on-surface-muted);
+}
+.svc-rows h3 {
+  margin-bottom: 0.25rem;
+}
+
+.svc-note {
+  border-left: 3px solid var(--color-secondary);
+  background: var(--color-gold-dim);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 1.25rem 1.5rem;
+}
+.svc-note p {
+  margin-top: 0.5rem;
+}
+
+.svc-close {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--color-border-strong);
+}
+.svc-close .svc-actions {
+  margin-top: 0.75rem;
+}
+
+/* Keep all three comparison columns on screen on a phone. */
+@media (max-width: 639px) {
+  .svc .exec-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .svc .exec-table th,
+  .svc .exec-table td {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .svc .exec-table th {
+    font-size: 0.65rem;
+  }
+}
