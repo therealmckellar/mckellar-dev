@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
     getUserAccount,
@@ -30,8 +31,15 @@ const ICON_BASE64: Record<string, string> = {
     '80': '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',
 };
 
-function getMasterPassword(): string {
-    return process.env.RETINA_PASSWORD || 'Funding2026!';
+/**
+ * Access is controlled by RETINA_PASSWORD alone. There is no default: while it
+ * is unset, every protected route refuses every password.
+ */
+function isRetinaPassword(candidate: unknown): boolean {
+    const expected = process.env.RETINA_PASSWORD;
+    if (!expected || typeof candidate !== 'string' || !candidate) return false;
+    const digest = (value: string) => createHash('sha256').update(value).digest();
+    return timingSafeEqual(digest(candidate), digest(expected));
 }
 
 function getHeader(req: VercelRequest, name: string): string | undefined {
@@ -58,20 +66,8 @@ function parseBody(req: VercelRequest): any {
     return req.body;
 }
 
-async function checkAuthorized(req: VercelRequest): Promise<boolean> {
-    const password = getHeader(req, 'x-retina-password');
-    const email = (getHeader(req, 'x-retina-sender') || getHeader(req, 'x-retina-email') || '').toLowerCase().trim();
-
-    if (password && password === getMasterPassword()) {
-        return true;
-    }
-    if (email && password) {
-        const user = await getUserAccount(email);
-        if (user && user.password === password) {
-            return true;
-        }
-    }
-    return false;
+function checkAuthorized(req: VercelRequest): boolean {
+    return isRetinaPassword(getHeader(req, 'x-retina-password'));
 }
 
 function resolveSubRoute(req: VercelRequest): string {
@@ -107,7 +103,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // 1. /api/retina/auth
     if (subRoute === 'auth') {
         if (req.method === 'GET') {
-            const isAuth = await checkAuthorized(req);
+            const isAuth = checkAuthorized(req);
             if (!isAuth) {
                 return res.status(401).json({ authenticated: false, error: 'Unauthorized' });
             }
@@ -132,74 +128,37 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
                 const email = (body.email || headerEmail || '').toLowerCase().trim();
                 const password = body.password || headerPassword || '';
-                const action = body.action || (email ? 'login' : 'master_check');
 
-                if (!email && password === getMasterPassword()) {
-                    return res.status(200).json({ authenticated: true, isMaster: true });
-                }
-
-                if (action === 'signup') {
-                    if (!email || !password) {
-                        return res.status(400).json({ authenticated: false, error: 'Email and password are required for sign up.' });
-                    }
-                    if (password.length < 6) {
-                        return res.status(400).json({ authenticated: false, error: 'Password must be at least 6 characters long.' });
-                    }
-                    try {
-                        const newUser = await createUserAccount(email, password);
-                        return res.status(200).json({
-                            authenticated: true,
-                            user: { email: newUser.email, connectedEmails: newUser.connectedEmails },
-                        });
-                    } catch (err: any) {
-                        return res.status(400).json({ authenticated: false, error: err?.message || 'Error creating user account.' });
-                    }
-                }
-
-                if (action === 'connect_email') {
-                    const newEmail = (body.newEmail || '').toLowerCase().trim();
-                    if (!email || !newEmail) {
-                        return res.status(400).json({ authenticated: false, error: 'User email and new email to connect are required.' });
-                    }
-                    let updatedUser = await addConnectedEmailToUser(email, newEmail);
-                    if (!updatedUser) {
-                        await createUserAccount(email, password || getMasterPassword());
-                        updatedUser = await addConnectedEmailToUser(email, newEmail);
-                    }
-                    if (!updatedUser) {
-                        return res.status(404).json({ authenticated: false, error: 'Account not found.' });
-                    }
-                    return res.status(200).json({
-                        authenticated: true,
-                        user: { email: updatedUser.email, connectedEmails: updatedUser.connectedEmails },
+                if (!process.env.RETINA_PASSWORD) {
+                    return res.status(503).json({
+                        authenticated: false,
+                        error: 'This tool is locked until RETINA_PASSWORD is set in Vercel.',
                     });
                 }
 
-                if (email && password) {
-                    const user = await getUserAccount(email);
-                    if (user) {
-                        if (user.password === password || password === getMasterPassword()) {
-                            return res.status(200).json({
-                                authenticated: true,
-                                user: { email: user.email, connectedEmails: user.connectedEmails },
-                            });
-                        }
-                        return res.status(401).json({ authenticated: false, error: 'Incorrect password.' });
-                    } else if (password === getMasterPassword()) {
-                        const newUser = await createUserAccount(email, password);
-                        return res.status(200).json({
-                            authenticated: true,
-                            user: { email: newUser.email, connectedEmails: newUser.connectedEmails },
-                        });
-                    }
-                    return res.status(404).json({ authenticated: false, error: 'Account not found. Please click "Sign Up" to create your account.' });
+                if (!isRetinaPassword(password)) {
+                    return res.status(401).json({ authenticated: false, error: 'Incorrect password.' });
                 }
 
-                if (headerPassword === getMasterPassword()) {
+                if (!email) {
                     return res.status(200).json({ authenticated: true, isMaster: true });
                 }
 
-                return res.status(401).json({ authenticated: false, error: 'Invalid credentials.' });
+                // The stored record only holds the list of connected addresses.
+                let user = (await getUserAccount(email)) || (await createUserAccount(email));
+
+                if (body.action === 'connect_email') {
+                    const newEmail = (body.newEmail || '').toLowerCase().trim();
+                    if (!newEmail) {
+                        return res.status(400).json({ authenticated: false, error: 'New email to connect is required.' });
+                    }
+                    user = (await addConnectedEmailToUser(email, newEmail)) || user;
+                }
+
+                return res.status(200).json({
+                    authenticated: true,
+                    user: { email: user.email, connectedEmails: user.connectedEmails },
+                });
             } catch (err) {
                 console.error('[Retina Auth API] Error:', err);
                 return res.status(500).json({ authenticated: false, error: 'Internal server error' });
@@ -209,7 +168,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 2. /api/retina/logs
     if (subRoute === 'logs' && req.method === 'GET') {
-        if (!(await checkAuthorized(req))) {
+        if (!checkAuthorized(req)) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
         try {
@@ -277,7 +236,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 3. /api/retina/feed
     if (subRoute === 'feed' && req.method === 'GET') {
-        if (!(await checkAuthorized(req))) {
+        if (!checkAuthorized(req)) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
         try {
@@ -348,18 +307,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             const clickMap = await getEmailLinkClicksMap();
             const clicks = clickMap[uid] || [];
 
-            return res.status(200).json({
+            // The Outlook pane calls this without a password, so an unauthenticated
+            // caller gets counts and times only: no addresses, IPs or locations.
+            const summary = {
                 found: true,
                 uid,
-                subject: sent?.subject,
-                to: sent?.to,
-                senderEmail: sent?.senderEmail,
                 timestamp: sent?.timestamp,
                 source: sent?.source,
                 openCount: opens.length,
                 clickCount: clicks.length,
                 firstOpen: opens[0]?.timestamp,
                 lastOpen: opens[opens.length - 1]?.timestamp,
+            };
+            if (!checkAuthorized(req)) {
+                return res.status(200).json(summary);
+            }
+
+            return res.status(200).json({
+                ...summary,
+                subject: sent?.subject,
+                to: sent?.to,
+                senderEmail: sent?.senderEmail,
                 opens: opens.slice(-5),
                 clicks: clicks.slice(-5),
             });
@@ -371,7 +339,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 5. /api/retina/send (Quick Send & Auto-Track)
     if (subRoute === 'send' && req.method === 'POST') {
-        if (!(await checkAuthorized(req))) {
+        if (!checkAuthorized(req)) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
         try {
@@ -464,7 +432,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 6. /api/retina/links (Branded Short Links & QR Manager)
     if (subRoute === 'links') {
-        if (!(await checkAuthorized(req))) {
+        if (!checkAuthorized(req)) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
         try {
@@ -528,7 +496,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 7. /api/retina/follow-ups
     if (subRoute === 'follow-ups') {
-        if (!(await checkAuthorized(req))) {
+        if (!checkAuthorized(req)) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
         try {
@@ -578,7 +546,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const cronSecret = process.env.CRON_SECRET;
         const isCronAuth = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
 
-        if (!(await checkAuthorized(req)) && !isCronAuth) {
+        if (!checkAuthorized(req) && !isCronAuth) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
 
@@ -674,7 +642,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 10. /api/retina/migrate
     if (subRoute === 'migrate' && req.method === 'POST') {
-        if (!(await checkAuthorized(req))) {
+        if (!checkAuthorized(req)) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
         try {

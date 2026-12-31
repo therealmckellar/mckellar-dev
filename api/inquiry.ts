@@ -1,7 +1,7 @@
 // Standalone Vercel serverless function for lead capture.
 // Deployed automatically from the repo-root `api/` directory.
 // Astro is pure-static (output builds to dist/), so this function handles
-// the /api/inquiry POST and fans out to ntfy + SMTP + webhook.
+// the /api/inquiry POST and fans out to Resend + ntfy + SMTP + webhook.
 //
 // Contract with the browser:
 //   200 { ok: true }                 at least one channel delivered the lead
@@ -136,6 +136,32 @@ async function sendNtfy(inquiry: Inquiry): Promise<ChannelResult> {
   }
 }
 
+// Uses its own key variable, not RESEND_API_KEY: that one also switches on
+// outgoing email in the Inbox Retina endpoints.
+async function sendResend(inquiry: Inquiry): Promise<ChannelResult> {
+  const key = env('INQUIRY_RESEND_API_KEY');
+  const from = env('INQUIRY_EMAIL_FROM');
+  const to = env('INQUIRY_EMAIL_TO');
+  if (!key || !from || !to) return { status: 'skipped' };
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: inquiry.email,
+        subject: singleLine(`New Inquiry: ${inquiry.subject}`),
+        text: `New inquiry from ${inquiry.name} (${inquiry.email})\n\n${inquiryText(inquiry)}`,
+      }),
+      signal: AbortSignal.timeout(CHANNEL_TIMEOUT_MS),
+    });
+    return r.ok ? { status: 'sent' } : { status: 'failed', reason: `http_${r.status}` };
+  } catch (e) {
+    return { status: 'failed', reason: errorReason(e) };
+  }
+}
+
 async function sendEmail(inquiry: Inquiry): Promise<ChannelResult> {
   const host = env('SMTP_HOST');
   const user = env('SMTP_USER');
@@ -236,12 +262,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     source: singleLine(fields.source).slice(0, LIMITS.source) || 'website',
   };
 
-  const [ntfy, emailResult, webhook] = await Promise.all([
+  const [resend, ntfy, emailResult, webhook] = await Promise.all([
+    sendResend(inquiry),
     sendNtfy(inquiry),
     sendEmail(inquiry),
     sendWebhook(inquiry),
   ]);
-  const channels = { ntfy, email: emailResult, webhook };
+  const channels = { resend, ntfy, email: emailResult, webhook };
   const results = Object.values(channels);
   const summary = Object.fromEntries(
     Object.entries(channels).map(([key, r]) => [key, r.reason ? `${r.status}:${r.reason}` : r.status]),
