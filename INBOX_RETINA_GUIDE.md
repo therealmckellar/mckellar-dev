@@ -13,27 +13,11 @@
 
 Inbox Retina is built from the ground up to handle **multiple users**, **multiple sending email addresses (aliases/mailboxes) per user**, and **multiple recipients** cleanly.
 
-### A. User Accounts vs. Master Password Authentication
-When you open `/email-logs`, you can authenticate in two ways:
-1. **Email + Password Account (Recommended for Multi-Email Users)**
-   - **Sign Up**: Click **Sign Up**, enter your primary email address (e.g., `richard@mckellar.dev`) and a password (`6+` characters).
-   - **Log In**: Enter your primary email and password.
-   - Behind the scenes (`POST /api/retina/auth`), Inbox Retina stores a `UserAccount` record in the `retina:users` Redis hash:
-     ```json
-     {
-       "email": "richard@mckellar.dev",
-       "password": "...",
-       "createdAt": "2026-10-26T20:00:00.000Z",
-       "connectedEmails": [
-         "richard@mckellar.dev",
-         "richard@mycommercialfunding.com",
-         "therealmckellar@gmail.com"
-       ]
-     }
-     ```
-2. **Master Password Mode (Admin All-Access)**
-   - If you leave the email field blank (or enter any email) and sign in using the master password (`RETINA_PASSWORD`, default `Funding2026!`), you are authenticated with full administrative access.
-   - If you log in with **no email** and the master password, the dashboard displays **all** tracked emails across every sender on that domain.
+### A. Signing In
+There is one password, `RETINA_PASSWORD`, set in Vercel's environment variables. It has no default, and the dashboard stays locked until it is set. Redeploy after changing it.
+
+- Sign in at `/email-logs` with your primary email address and that password. Your connected addresses are stored in the `retina:users` Redis hash.
+- Public sign-up and per-account passwords have been removed.
 
 ---
 
