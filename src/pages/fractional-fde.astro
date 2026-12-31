@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/services.css';
 
 const faqs = [
   {
@@ -92,357 +93,130 @@ const serviceSchema = {
   faqSchema={faqSchema}
   serviceSchema={serviceSchema}
 >
-  <div class="w-full flex flex-col gap-14 animate-fade-in">
-    <!-- Top Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
-      <a href="/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline no-underline">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Back to Home
-      </a>
-      <div class="flex items-center gap-3 text-xs font-mono">
-        <a href="/fractional-caio" class="text-on-surface-muted hover:text-on-surface no-underline">Fractional CAIO</a>
-        <span class="text-on-surface-subtle">/</span>
-        <a href="/fractional-caio-vs-fde" class="text-on-surface-muted hover:text-on-surface no-underline">CAIO vs FDE</a>
-        <span class="text-on-surface-subtle">/</span>
-        <a href="/case-studies" class="text-on-surface-muted hover:text-on-surface no-underline">Case Studies</a>
-      </div>
-    </div>
-
-    <!-- 1. Hero -->
-    <section class="exec-bento-card exec-grid-bg p-6 sm:p-10 flex flex-col items-center text-center gap-6">
-      <span class="exec-badge exec-badge-indigo">Audit · Evaluate · Deploy · Measure</span>
-      <h1 class="font-display font-bold text-3xl sm:text-5xl leading-[1.06] text-on-surface text-glow-primary max-w-3xl">
-        Fractional FDE: AI That Actually Ships Into Your Stack
-      </h1>
-      <p class="text-base sm:text-lg text-on-surface-muted max-w-2xl leading-relaxed">
-        <a href="/richard-mckellar" class="text-accent font-semibold hover:underline no-underline">Richard McKellar</a> embeds directly inside your operations, designs agents around your existing CRMs and ERPs, and deploys them from shadow mode to production — without ripping anything out.
-      </p>
-
-      <div class="flex flex-wrap gap-3 justify-center">
-        <a
-          href="https://calendar.mckellar.dev/richard/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="exec-btn-primary no-underline"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          Book 30-Minute FDE Scoping Call
-        </a>
-        <button
-          type="button"
-          data-inquiry-subject="Fractional FDE Inquiry"
-          data-inquiry-source="fractional-fde-hero"
-          class="exec-btn-secondary"
-        >
-          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          Submit FDE Project Inquiry
-        </button>
-      </div>
-
-      <div class="exec-telemetry-strip w-full mt-2">
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Time to Signal</span>
-          <span class="font-display font-bold text-lg text-on-surface">ROI in 30 Days</span>
-          <span class="text-[11px] text-on-surface-muted">Shadow mode before live cutover</span>
-        </div>
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Architecture</span>
-          <span class="font-display font-bold text-lg text-on-surface">Zero Migrations</span>
-          <span class="text-[11px] text-on-surface-muted">Salesforce, NetSuite, HubSpot, SAP</span>
-        </div>
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Diagnostic Entry</span>
-          <span class="font-display font-bold text-lg text-on-surface">From $7,500</span>
-          <span class="text-[11px] text-on-surface-muted">Or $999 1-workflow AI Audit</span>
-        </div>
-        <div class="exec-telemetry-cell text-left">
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-on-surface-subtle">Service Territory</span>
-          <span class="font-display font-bold text-lg text-on-surface">Morristown NJ + East Coast</span>
-          <span class="text-[11px] text-on-surface-muted">NJ · NYC · FL · CT · MA · MD</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. What Is an FDE & Where It Fits -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 flex flex-col gap-4">
-        <p class="exec-kicker">The Role</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          What Is a Forward Deployed Engineer?
-        </h2>
-        <p class="text-sm text-on-surface-muted leading-relaxed">
-          Palantir pioneered the FDE role — engineers who sit directly alongside operators, configure and extend existing systems, and own end-to-end production deployment. Full-time FDE compensation runs $150K–$300K+/year.
-        </p>
-        <p class="text-sm text-on-surface-muted leading-relaxed">
-          <strong class="text-on-surface">Fractional FDE</strong> gives growth-stage companies that exact build-and-ship rigor part-time and project-scoped, built around your operational constraints rather than generic sandbox demos.
-        </p>
-      </div>
-
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Messy, Mission-Critical Stacks</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            Multi-CRM setups, NetSuite plus spreadsheets, underwriting in email threads, and manual quoting across disconnected tabs.
-          </p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Swivel-Chair Bottlenecks</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            Manual data re-entry across 4–10 SaaS tools, slow lead routing, and human-only exception handling dragging down margins.
-          </p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">Sandboxed Pilots That Never Ship</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            Demos look slick but nobody owns auth, error handling, audit trails, or integration with production CRMs and ERPs.
-          </p>
-        </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-sm text-on-surface mb-1.5">No Full-Time AI Headcount Yet</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            You need shipped systems and runbooks in weeks—not a six-month executive search and full-time payroll commitment.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. The FDE Method -->
-    <section class="flex flex-col gap-6">
+  <div class="svc animate-fade-in">
+    <section class="svc-hero">
       <div>
-        <p class="exec-kicker mb-1.5">The Method</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Audit → Evaluate → Deploy
-        </h2>
-        <p class="text-sm text-on-surface-muted mt-1.5 max-w-2xl">
-          Every Fractional FDE engagement follows three disciplined engineering phases on top of your existing systems.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="exec-bento-card exec-bento-card-indigo flex flex-col gap-2.5">
-          <span class="exec-badge exec-badge-indigo w-fit">Phase 1 · Audit</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Map the Real Work</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Stakeholder shadowing, API &amp; webhook inventory, data lineage mapping, and compliance constraint capture to isolate manual friction.
-          </p>
-        </div>
-        <div class="exec-bento-card exec-bento-card-violet flex flex-col gap-2.5">
-          <span class="exec-badge exec-badge-violet w-fit">Phase 2 · Evaluate</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">AI vs. Code vs. Human</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Classify every step: LLM agent, deterministic automation, or human review with better tooling. Rank candidates by ROI and risk.
-          </p>
-        </div>
-        <div class="exec-bento-card exec-bento-card-emerald flex flex-col gap-2.5">
-          <span class="exec-badge exec-badge-emerald w-fit">Phase 3 · Deploy</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Ship Into Production</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Shadow mode validation → guarded autonomy → production cutover on Salesforce, NetSuite, HubSpot, or lending CRMs with full audit logs.
-          </p>
+        <h1>Fractional FDE: AI built into the systems you already run</h1>
+        <p class="svc-lead"><a href="/richard-mckellar" class="svc-inline">Richard McKellar</a> works inside your operation, builds agents around your CRM and ERP, and takes them from shadow mode to production. Nothing gets ripped out.</p>
+        <div class="svc-actions">
+          <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="exec-btn-primary">Book a 30-min scoping call</a>
+          <button type="button" data-inquiry-subject="Fractional FDE Inquiry" data-inquiry-source="fractional-fde-hero" class="svc-link">Send a message</button>
         </div>
       </div>
-    </section>
-
-    <!-- 4. Target Industries -->
-    <section class="flex flex-col gap-6">
-      <div>
-        <p class="exec-kicker mb-1.5">Domain Depth</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Built for High-Throughput Operators
-        </h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="exec-bento-card exec-bento-card-gold">
-          <span class="exec-badge exec-badge-gold mb-2">Commercial Finance</span>
-          <h3 class="font-display font-bold text-base text-on-surface mb-1.5">Funding Shops &amp; Revenue Teams</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            MCA brokerages, direct lenders, and insurance agencies automating underwriting document triage, bank-statement extraction, ISO intake, and follow-up.
-          </p>
-        </div>
-        <div class="exec-bento-card exec-bento-card-emerald">
-          <span class="exec-badge exec-badge-emerald mb-2">Regulated &amp; Multi-System</span>
-          <h3 class="font-display font-bold text-base text-on-surface mb-1.5">Merch, Cannabis, Liquor &amp; Hospitality</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            Promo distributors, cannabis MSOs, beverage brands, and hospitality groups streamlining quote-to-order pipelines and state compliance workflows.
-          </p>
-        </div>
-        <div class="exec-bento-card exec-bento-card-indigo">
-          <span class="exec-badge exec-badge-indigo mb-2">Field &amp; Services</span>
-          <h3 class="font-display font-bold text-base text-on-surface mb-1.5">Field Services, Real Estate &amp; Trades</h3>
-          <p class="text-xs text-on-surface-muted leading-relaxed">
-            Contractors, property managers, auto dealers, and real estate teams deploying 24/7 lead triage, dispatch scheduling, and CRM sync.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. $999 Audit Callout + 3 FDE Tiers -->
-    <section class="flex flex-col gap-6">
-      <div class="exec-bento-card exec-bento-card-emerald flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="flex flex-col gap-1">
-          <span class="exec-badge exec-badge-emerald w-fit">Low-Risk Entry Point</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Not sure where to start? Book the $999 AI Audit</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted max-w-2xl">
-            1 workflow inside 1 system audited over 5–7 days. Leave with a technical findings doc recommending FDE buildout, Fractional CAIO governance, or Capital Advisory.
-          </p>
-        </div>
-        <button
-          type="button"
-          data-inquiry-subject="$999 AI Audit Inquiry (from FDE)"
-          data-inquiry-source="fractional-fde-audit"
-          class="exec-btn-primary flex-shrink-0"
-        >
-          Request $999 AI Audit
-        </button>
-      </div>
-
-      <div>
-        <p class="exec-kicker mb-1.5">Service Tiers</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Choose Your Fractional FDE Engagement
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Tier 1 -->
-        <div class="exec-bento-card flex flex-col gap-3">
-          <span class="exec-badge exec-badge-indigo w-fit">Tier 1 · 2–4 Weeks</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Diagnostic FDE</h3>
-          <p class="font-display font-bold text-2xl text-on-surface">$7,500–$12,500</p>
-          <p class="text-xs text-on-surface-subtle font-mono uppercase tracking-wider">Flat project fee</p>
-          <div class="rule my-1" />
-          <ul class="flex flex-col gap-1.5 text-xs text-on-surface-muted mb-2">
-            <li>• Deep workflow audit across 1–2 domains</li>
-            <li>• Full SaaS, API &amp; data inventory</li>
-            <li>• AI vs. deterministic code vs. human matrix</li>
-            <li>• Ranked ROI backlog &amp; architecture spec</li>
-          </ul>
-          <a
-            href="https://calendar.mckellar.dev/richard/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="exec-btn-secondary mt-auto w-full no-underline"
-          >
-            Start Diagnostic
-          </a>
-        </div>
-
-        <!-- Tier 2 -->
-        <div class="exec-bento-card exec-bento-card-indigo flex flex-col gap-3">
-          <span class="exec-badge exec-badge-indigo w-fit">Tier 2 · 6–10 Weeks</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Pilot FDE</h3>
-          <p class="font-display font-bold text-2xl text-on-surface">$20,000–$40,000</p>
-          <p class="text-xs text-on-surface-subtle font-mono uppercase tracking-wider">Per pilot build</p>
-          <div class="rule my-1" />
-          <ul class="flex flex-col gap-1.5 text-xs text-on-surface-muted mb-2">
-            <li>• Full Tier 1 audit for 1–3 priority workflows</li>
-            <li>• 1–2 production AI agents built &amp; integrated</li>
-            <li>• Shadow mode validation → live deployment</li>
-            <li>• Runbooks, metrics dashboard &amp; team training</li>
-          </ul>
-          <a
-            href="https://calendar.mckellar.dev/richard/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="exec-btn-primary mt-auto w-full no-underline"
-          >
-            Launch a Pilot
-          </a>
-        </div>
-
-        <!-- Tier 3 -->
-        <div class="exec-bento-card exec-bento-card-violet flex flex-col gap-3">
-          <span class="exec-badge exec-badge-violet w-fit">Tier 3 · Ongoing</span>
-          <h3 class="font-display font-bold text-lg text-on-surface">Embedded Fractional FDE</h3>
-          <p class="font-display font-bold text-2xl text-on-surface">$12,000–$25,000</p>
-          <p class="text-xs text-on-surface-subtle font-mono uppercase tracking-wider">Per month · 1–2 days/week</p>
-          <div class="rule my-1" />
-          <ul class="flex flex-col gap-1.5 text-xs text-on-surface-muted mb-2">
-            <li>• Continuous Audit / Evaluate / Deploy velocity</li>
-            <li>• Cross-department agent &amp; API rollouts</li>
-            <li>• Direct sync with Fractional CAIO governance</li>
-            <li>• Weekly engineering standups &amp; roadmap</li>
-          </ul>
-          <button
-            type="button"
-            data-inquiry-subject="Embedded FDE Retainer Inquiry"
-            data-inquiry-source="fractional-fde-tier3"
-            class="exec-btn-primary mt-auto w-full"
-          >
-            Discuss Embedded FDE
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. FDE + CAIO Summary Table & Stack -->
-    <section class="flex flex-col gap-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <dl class="svc-sheet">
         <div>
-          <p class="exec-kicker mb-1.5">Full-Stack AI Adoption</p>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-            Fractional FDE + Fractional CAIO
-          </h2>
+          <dt>Who it's for</dt>
+          <dd>Operators losing hours to re-keying between tools: funding shops, merch, cannabis, liquor, hospitality, field services, real estate and trades.</dd>
         </div>
-        <a href="/fractional-caio-vs-fde" class="text-xs font-mono uppercase tracking-wider text-accent hover:underline no-underline">
-          Read Full CAIO vs FDE Comparison →
-        </a>
-      </div>
-
-      <div class="exec-table-wrap">
-        <table class="exec-table">
-          <thead>
-            <tr>
-              <th>Role</th>
-              <th>Primary Focus</th>
-              <th>Deliverable Output</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="font-semibold text-on-surface">Fractional CAIO</td>
-              <td>Executive strategy, AI Council governance &amp; 90-day C.A.P.™ roadmap</td>
-              <td>Governance charter, ROI decision gates, vendor portfolio &amp; enablement</td>
-            </tr>
-            <tr>
-              <td class="font-semibold text-on-surface">Fractional FDE</td>
-              <td>Hands-on architecture, integration &amp; agent shipping on existing stack</td>
-              <td>Production agents, webhooks, tracking dashboards &amp; engineering runbooks</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-base text-on-surface mb-2">Your Systems, Not Mine</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Salesforce, HubSpot, NetSuite, SAP, commercial lending CRMs, custom REST/GraphQL backends, and merch quoting platforms. I integrate directly into your existing operational stack.
-          </p>
+        <div>
+          <dt>What you get</dt>
+          <dd>A workflow audit, a ranked backlog, and production agents with logging and runbooks on your existing stack.</dd>
         </div>
-        <div class="exec-bento-card">
-          <h3 class="font-display font-bold text-base text-on-surface mb-2">Agent &amp; Orchestration Stack</h3>
-          <p class="text-xs sm:text-sm text-on-surface-muted leading-relaxed">
-            Hermes agent orchestration, OpenRouter multi-model routing, Node.js and Python integration services, webhook pipelines, centralized audit logs, and isolated client repositories.
-          </p>
+        <div>
+          <dt>Price</dt>
+          <dd>Diagnostic $7,500–$12,500. Pilot $20,000–$40,000. Embedded $12,000–$25,000 a month.</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>Diagnostic 2–4 weeks. Pilot 6–10 weeks. Embedded 3–12+ months.</dd>
+        </div>
+        <div>
+          <dt>Next step</dt>
+          <dd>A 30-minute scoping call. To test one workflow first, take the <a href="/ai-audit" class="svc-inline">$999 AI Audit</a>.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="svc-section">
+      <h2>What a Forward Deployed Engineer does</h2>
+      <p class="svc-text">Palantir pioneered the role: engineers who sit beside operators, extend the existing systems and own the deployment. Fractional means part-time and scoped to a project.</p>
+      <ul class="svc-rows">
+        <li>
+          <h3>Works in messy, critical stacks</h3>
+          Several CRMs, NetSuite plus spreadsheets, underwriting in email threads, quoting across disconnected tabs.
+        </li>
+        <li>
+          <h3>Removes swivel-chair work</h3>
+          Manual re-entry across 4–10 SaaS tools, slow lead routing and exceptions handled entirely by hand.
+        </li>
+        <li>
+          <h3>Gets pilots into production</h3>
+          Someone owns auth, error handling, audit trails and the connection to your CRM and ERP.
+        </li>
+        <li>
+          <h3>Covers the gap before a hire</h3>
+          Shipped systems and runbooks without an executive search or a full-time salary.
+        </li>
+      </ul>
+    </section>
+
+    <section class="svc-section">
+      <h2>Audit, evaluate, deploy</h2>
+      <ol class="exec-timeline">
+        <li class="exec-timeline-item">
+          <h3>Audit the real work</h3>
+          <p class="svc-text">Stakeholder shadowing, API and webhook inventory, data lineage and compliance constraints.</p>
+        </li>
+        <li class="exec-timeline-item">
+          <h3>Evaluate every step</h3>
+          <p class="svc-text">Each one is an AI agent, deterministic automation, or human review with better tooling. Candidates are ranked by ROI and risk.</p>
+        </li>
+        <li class="exec-timeline-item">
+          <h3>Deploy to production</h3>
+          <p class="svc-text">Shadow mode, then guarded autonomy, then cutover, with full audit logs.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="svc-section">
+      <h2>Three ways to engage</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="exec-bento-card flex flex-col gap-3">
+          <h3>Diagnostic</h3>
+          <p class="font-display font-bold text-2xl text-on-surface">$7,500–$12,500</p>
+          <p class="text-sm text-on-surface-muted">Flat fee, 2–4 weeks</p>
+          <ul class="list-disc pl-4 flex flex-col gap-1.5 text-sm text-on-surface-muted">
+            <li>Workflow audit across 1–2 domains</li>
+            <li>SaaS, API and data inventory</li>
+            <li>AI vs. code vs. human matrix</li>
+            <li>Ranked ROI backlog and architecture spec</li>
+          </ul>
+          <button type="button" data-inquiry-subject="Diagnostic FDE Inquiry" data-inquiry-source="fractional-fde-tier1" class="exec-btn-secondary mt-auto w-full">Ask about a Diagnostic</button>
+        </div>
+        <div class="exec-bento-card flex flex-col gap-3">
+          <h3>Pilot</h3>
+          <p class="font-display font-bold text-2xl text-on-surface">$20,000–$40,000</p>
+          <p class="text-sm text-on-surface-muted">Per pilot, 6–10 weeks</p>
+          <ul class="list-disc pl-4 flex flex-col gap-1.5 text-sm text-on-surface-muted">
+            <li>Diagnostic work on 1–3 priority workflows</li>
+            <li>1–2 production AI agents built and integrated</li>
+            <li>Shadow mode, then live</li>
+            <li>Runbooks, metrics dashboard and team training</li>
+          </ul>
+          <button type="button" data-inquiry-subject="Pilot FDE Inquiry" data-inquiry-source="fractional-fde-tier2" class="exec-btn-secondary mt-auto w-full">Ask about a Pilot</button>
+        </div>
+        <div class="exec-bento-card flex flex-col gap-3">
+          <h3>Embedded</h3>
+          <p class="font-display font-bold text-2xl text-on-surface">$12,000–$25,000</p>
+          <p class="text-sm text-on-surface-muted">Per month, 1–2 days a week, 3–12+ months</p>
+          <ul class="list-disc pl-4 flex flex-col gap-1.5 text-sm text-on-surface-muted">
+            <li>Ongoing audit, evaluate and deploy work</li>
+            <li>Agent and API rollouts across departments</li>
+            <li>Coordination with Fractional CAIO governance</li>
+            <li>Weekly engineering standups and roadmap</li>
+          </ul>
+          <button type="button" data-inquiry-subject="Embedded FDE Retainer Inquiry" data-inquiry-source="fractional-fde-tier3" class="exec-btn-secondary mt-auto w-full">Ask about Embedded FDE</button>
         </div>
       </div>
     </section>
 
-    <!-- 7. Visible FAQ Accordion (Matches faqSchema 1:1) -->
-    <section id="faq" class="flex flex-col gap-5">
-      <div>
-        <p class="exec-kicker mb-1.5">FAQ</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-          Fractional FDE Frequently Asked Questions
-        </h2>
-      </div>
+    <section class="svc-section">
+      <h2>Your systems, not mine</h2>
+      <p class="svc-text">Salesforce, HubSpot, NetSuite, SAP, commercial lending CRMs, custom REST and GraphQL backends and merch quoting platforms. Builds use Hermes agent orchestration, OpenRouter model routing, Node.js and Python services, webhooks and isolated client repositories. Need strategy and governance too? <a href="/fractional-caio-vs-fde" class="svc-inline">Compare CAIO and FDE</a>.</p>
+    </section>
+
+    <section id="faq" class="svc-section">
+      <h2>Questions people ask first</h2>
       <div class="exec-faq-list">
         {faqs.map((faq, index) => (
           <details class="exec-faq-item" open={index === 0}>
@@ -453,31 +227,12 @@ const serviceSchema = {
       </div>
     </section>
 
-    <!-- 8. Final CTA -->
-    <section class="exec-bento-card exec-bento-card-indigo p-6 sm:p-8 flex flex-col items-center text-center gap-4">
-      <h2 class="font-display font-bold text-2xl sm:text-3xl text-on-surface">
-        Ready for an FDE Inside Your Stack?
-      </h2>
-      <p class="text-sm text-on-surface-muted max-w-xl">
-        Book a 30-minute scoping call with Richard McKellar (Morristown, NJ / NYC / NJ / FL / CT / MA / MD) and identify where production AI agents can eliminate bottlenecks on the systems you already use.
-      </p>
-      <div class="flex flex-wrap gap-3 justify-center pt-1">
-        <a
-          href="https://calendar.mckellar.dev/richard/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="exec-btn-primary no-underline"
-        >
-          Book 30-Minute FDE Scoping Call
-        </a>
-        <button
-          type="button"
-          data-inquiry-subject="Fractional FDE Inquiry"
-          data-inquiry-source="fractional-fde-bottom"
-          class="exec-btn-secondary"
-        >
-          Submit FDE Project Inquiry
-        </button>
+    <section class="svc-close">
+      <h2>Name the workflow that wastes the most hours</h2>
+      <p class="svc-text">Thirty minutes with Richard to decide whether it is worth building.</p>
+      <div class="svc-actions">
+        <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="exec-btn-primary">Book a 30-min scoping call</a>
+        <button type="button" data-inquiry-subject="Fractional FDE Inquiry" data-inquiry-source="fractional-fde-bottom" class="svc-link">Send a message</button>
       </div>
     </section>
   </div>

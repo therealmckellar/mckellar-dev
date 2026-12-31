@@ -1,14 +1,17 @@
 ---
-title: "What a Fractional FDE Actually Does: The Audit, Evaluate, Deploy Method Explained"
-seoTitle: "What a Fractional FDE Does | Richard McKellar"
-description: "Richard McKellar explains the Fractional FDE role — how the Audit, Evaluate, Deploy methodology works to ship AI agents into existing business systems."
+title: "What Is a Fractional Forward Deployed Engineer (FDE)?"
+seoTitle: "What Is a Fractional Forward Deployed Engineer (FDE)?"
+description: "A fractional forward deployed engineer works inside your business part-time to build AI into the systems you already use. How Audit, Evaluate, Deploy works and what it costs."
 date: "July 29, 2026"
+dateModified: "December 30, 2026"
 category: "ai"
 readTime: "5 min read"
 author: "Richard McKellar"
 ---
 
-The term "Fractional FDE" is showing up everywhere in AI consulting right now. But what does a Fractional Forward Deployed Engineer actually *do* day-to-day? Here's the real picture, based on how I run FDE engagements.
+A fractional forward deployed engineer (FDE) is an engineer who works inside your business part-time to build AI agents and automations into the systems you already use, such as Salesforce, NetSuite, HubSpot, or custom APIs. The work follows three phases: audit the workflows, evaluate which steps suit AI, then deploy and hand over.
+
+Here is what that looks like day to day, based on how I run [FDE engagements](/fractional-fde).
 
 ## The Core Problem FDE Solves
 
@@ -61,7 +64,7 @@ FDE engagements are structured in three tiers:
 - **Pilot Deployment** ($20,000-$40,000): 6-10 weeks, 1-2 production agents
 - **Embedded Retainer** ($12,000-$25,000/month): Ongoing FDE coverage with continuous pipeline
 
-Or start with the **$999 AI Audit** — 1 workflow, 1 system, 5-7 days, with a clear recommendation on which path fits.
+Or start with the [**$999 AI Audit**](/ai-audit) — 1 workflow, 1 system, 5-7 days, with a clear recommendation on which path fits.
 
 ## Who This Is For
 

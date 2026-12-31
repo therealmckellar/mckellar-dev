@@ -9,9 +9,9 @@ export async function GET(context: APIContext) {
   );
 
   return rss({
-    title: "Richard McKellar's Blog | AI Adoption & Commercial Funding",
+    title: 'Richard McKellar | AI Adoption & Commercial Funding Articles',
     description:
-      'Field notes by Richard McKellar on 90-day AI adoption, Fractional CAIO vs FDE builds, CRM integrations, and commercial lending.',
+      'Practical guides by Richard McKellar on AI audits, AI agents in existing CRMs and ERPs, MCA underwriting automation, and scaling funding shops.',
     site: context.site || 'https://mckellar.dev',
     items: sortedPosts.map((post) => ({
       title: post.data.title,

@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/services.css';
+
+const faqs = [
+  {
+    question: "Who is funding advisory for?",
+    answer:
+      "Founders and capital groups starting or scaling a direct funder, MCA brokerages building out ISO channels, and business owners who want a second look at a funding offer.",
+  },
+  {
+    question: "Does Richard McKellar have a conflict of interest when reviewing an offer?",
+    answer:
+      "He may. Richard is Chief Revenue Officer of My Commercial Funding, a commercial lending marketplace and MCA and revenue-based financing platform. Ask whether My Commercial Funding is connected to any offer you send, and weigh his view with that role in mind.",
+  },
+  {
+    question: "Will a review get me approved or a better rate?",
+    answer:
+      "No promise is made about approval, rates or savings. A review is a second reading of the terms in front of you.",
+  },
+  {
+    question: "What does funding advisory cost?",
+    answer:
+      "No price or timeline is published for these services. Ask about both before you agree to any work.",
+  },
+];
+
+const faqSchema = {
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+  })),
+};
+
+const serviceSchema = {
+  "@type": "Service",
+  "name": "Funding Advisory: Direct Lending, Brokerage and Offer Review",
+  "serviceType": "Commercial funding advisory",
+  "url": "https://mckellar.dev/funding-advisory",
+  "areaServed": ["New Jersey", "New York City", "Florida", "Connecticut", "Massachusetts", "Maryland"],
+  "description":
+    "Direct lending setup, brokerage and ISO scaling, and borrower loan offer review by Richard McKellar in Morristown, NJ.",
+};
+---
+
+<BaseLayout
+  title="Funding Advisory for Lenders, ISOs and Borrowers"
+  description="Direct lending setup, brokerage and ISO scaling, and loan offer review from Richard McKellar, a commercial funding operator in Morristown, NJ."
+  canonicalPath="/funding-advisory"
+  breadcrumbs={[
+    { name: "Richard McKellar", path: "/" },
+    { name: "Funding Advisory", path: "/funding-advisory" },
+  ]}
+  serviceSchema={serviceSchema}
+  faqSchema={faqSchema}
+>
+  <div class="svc animate-fade-in">
+    <section class="svc-hero">
+      <div>
+        <h1>Funding advisory from someone who has funded the deals</h1>
+        <p class="svc-lead"><a href="/richard-mckellar" class="svc-inline">Richard McKellar</a> has 15+ years in alternative business lending and has personally funded $100M+ in MCA and revenue-based financing.</p>
+        <div class="svc-actions">
+          <button type="button" data-inquiry-subject="Capital & Advisory Inquiry" data-inquiry-source="funding-advisory-hero" class="exec-btn-primary">Ask about funding advisory</button>
+          <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="svc-link">Book a 30-min call</a>
+        </div>
+      </div>
+      <dl class="svc-sheet svc-sheet-gold">
+        <div>
+          <dt>Who it’s for</dt>
+          <dd>New and scaling direct funders, MCA brokerages and ISOs, and business owners weighing an offer.</dd>
+        </div>
+        <div>
+          <dt>What you get</dt>
+          <dd>Advice on launch and underwriting, on brokerage operations, or a second look at your loan offer.</dd>
+        </div>
+        <div>
+          <dt>Price</dt>
+          <dd>Not published. Ask before you commit.</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>Depends on the work. None is published.</dd>
+        </div>
+        <div>
+          <dt>Next step</dt>
+          <dd>Send a short message or book a 30-minute call.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="svc-section">
+      <h2>Direct lending setup</h2>
+      <p class="svc-text">For brokerages and capital groups putting their own money, or their partners’, on the line.</p>
+      <ul class="svc-rows">
+        <li>Platform launch plans and underwriting criteria</li>
+        <li>Risk grading models</li>
+        <li>Syndication networks and warehouse lines of credit</li>
+        <li>Connecting the CRM to the servicing ledger</li>
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <button type="button" data-inquiry-subject="Direct Lending Setup Advisory" data-inquiry-source="funding-advisory-lending" class="exec-btn-secondary">Ask about direct lending</button>
+        <a href="/blog/start-direct-funding" class="svc-link">Read: moving from brokerage to direct funding</a>
+      </div>
+    </section>
+
+    <section class="svc-section">
+      <h2>Brokerage and ISO scaling</h2>
+      <p class="svc-text">For shops where deal volume has outgrown the process.</p>
+      <ul class="svc-rows">
+        <li>Sales workflows built for speed</li>
+        <li>Salesforce, HubSpot or custom CRM architecture</li>
+        <li>Automated deal routing</li>
+        <li>ISO channel management and commission tracking</li>
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <button type="button" data-inquiry-subject="Brokerage Operations Advisory" data-inquiry-source="funding-advisory-brokerage" class="exec-btn-secondary">Ask about brokerage scaling</button>
+        <a href="/blog/crm-setup-buildout" class="svc-link">Read: CRM setup for funding shops</a>
+      </div>
+    </section>
+
+    <section class="svc-section">
+      <h2>Loan offer review for borrowers</h2>
+      <p class="svc-text">A second reading of a commercial funding offer, with the terms compared against what Richard sees in the market. Please leave account numbers and bank statements out of your first message.</p>
+      <div class="svc-note">
+        <h3>Disclosure: a potential conflict</h3>
+        <p class="svc-text">Richard is Chief Revenue Officer of <a href="https://mycommercialfunding.com" class="svc-inline" target="_blank" rel="noopener noreferrer">My Commercial Funding</a>, a commercial lending marketplace and MCA and revenue-based financing platform. That can conflict with reviewing another funder’s offer. No approval, rate or savings is promised.</p>
+      </div>
+      <div>
+        <button type="button" data-inquiry-subject="Borrower-Side Funding Offer Review" data-inquiry-source="funding-advisory-review" class="exec-btn-secondary">Ask for an offer review</button>
+      </div>
+    </section>
+
+    <section id="faq" class="svc-section">
+      <h2>Questions people ask first</h2>
+      <div class="exec-faq-list">
+        {faqs.map((faq, index) => (
+          <details class="exec-faq-item" open={index === 0}>
+            <summary class="exec-faq-trigger">{faq.question}</summary>
+            <div class="exec-faq-panel">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="svc-close">
+      <h2>Tell Richard what you are working on</h2>
+      <p class="svc-text">Launch, brokerage or offer review: a few lines are enough.</p>
+      <div class="svc-actions">
+        <button type="button" data-inquiry-subject="Capital & Advisory Inquiry" data-inquiry-source="funding-advisory-bottom" class="exec-btn-primary">Ask about funding advisory</button>
+        <a href="https://calendar.mckellar.dev/richard/30min" target="_blank" rel="noopener noreferrer" class="svc-link">Book a 30-min call</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

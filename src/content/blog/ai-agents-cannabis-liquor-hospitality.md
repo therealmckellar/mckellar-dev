@@ -1,16 +1,17 @@
 ---
-title: "How Richard McKellar Builds AI Agents for Cannabis, Liquor, and Hospitality Operations"
-seoTitle: "AI Agents for Cannabis, Liquor & Food | Richard McKellar"
-description: "Practical AI agent use cases for cannabis MSOs, liquor distributors, and hospitality groups — from compliance automation to order management."
+title: "AI Agents for Cannabis, Liquor, and Hospitality Operations: Where They Fit"
+seoTitle: "AI Agents for Cannabis, Liquor & Hospitality Operations"
+description: "Where AI agents fit in cannabis, liquor distribution, and hospitality: compliance reporting, order management, and guest communication, with a person reviewing the output."
 date: "July 29, 2026"
+dateModified: "December 30, 2026"
 category: "ai"
 readTime: "5 min read"
 author: "Richard McKellar"
 ---
 
-Cannabis, liquor, and hospitality are three industries with massive operational complexity and zero tolerance for errors. Compliance requirements change by state. Order volumes spike unpredictably. Margin pressure is constant. And yet, most operators in these industries still run on manual processes, phone calls, and spreadsheets.
+AI agents fit best in cannabis, liquor, and hospitality where the work is repetitive, document-heavy, and rule-bound: compliance reporting, order management, and routine guest communication. The agent prepares the work and a person reviews and signs off.
 
-That's where AI agents change the game — not by replacing people, but by automating the compliance, order management, and communication workflows that eat up hours every day.
+All three industries share the same pressure. Compliance requirements change by state, order volumes spike without warning, and margins are thin. Yet most operators still run on manual processes, phone calls, and spreadsheets. Below are the workflows worth looking at first in each one.
 
 ## Cannabis: Compliance Without the Headcount
 
@@ -60,6 +61,6 @@ In all three industries, the pattern is the same:
 
 ## Getting Started
 
-The $999 AI Audit works for any of these industries. Pick your highest-impact workflow — compliance, order management, or guest experience — and we'll map it end-to-end with a clear deployment plan.
+The [$999 AI Audit](/ai-audit) works for any of these industries. Pick your highest-impact workflow — compliance, order management, or guest experience — and we'll map it end-to-end with a clear deployment plan.
 
 [Book a scoping call](https://calendar.mckellar.dev/richard/30min) to explore AI agents for your operation.

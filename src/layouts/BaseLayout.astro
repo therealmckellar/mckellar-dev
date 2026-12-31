@@ -15,6 +15,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article' | 'profile';
+  /** Accepted for backwards compatibility; not rendered. Search engines ignore the keywords meta tag. */
   keywords?: string;
   noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
@@ -30,7 +31,6 @@ const {
   description = "Richard McKellar in Morristown, NJ: Fractional CAIO, Forward Deployed Engineer, CRO at My Commercial Funding & Founder of The Institute for AI Adoption.",
   canonicalPath = "/",
   ogType = "website",
-  keywords = "Richard McKellar, Richard McKellar NJ, Richard McKellar Morristown, Richard McKellar AI, Richard McKellar My Commercial Funding, Richard McKellar Whetstone Holdings, Fractional CAIO, Fractional FDE, therealmckellar, rmckellar, mckellar.dev",
   noindex = false,
   breadcrumbs,
   faqSchema,
@@ -43,7 +43,7 @@ const {
 const siteUrl = "https://mckellar.dev";
 const normalizedPath = canonicalPath === "/" ? "/" : `/${canonicalPath.replace(/^\/+|\/+$/g, "")}`;
 const canonicalURL = new URL(normalizedPath, siteUrl).toString();
-const ogImageUrl = new URL("/og-image.png", siteUrl).toString();
+const ogImageUrl = new URL("/og-image.jpg", siteUrl).toString();
 
 const PERSON_ID = `${siteUrl}/#richard-mckellar`;
 const ORG_ID = `${siteUrl}/#organization`;
@@ -59,13 +59,14 @@ const stripContext = (node: Record<string, any>): Record<string, any> => {
 
 const ROUTE_LABELS: Record<string, string> = {
   "richard-mckellar": "Richard McKellar — Profile & Background",
-  "about": "About Richard McKellar",
   "ventures": "Ventures & Companies",
   "case-studies": "Case Studies & Results",
   "speaking-and-media": "Speaking & Media Kit",
   "fractional-caio": "Fractional Chief AI Officer",
   "fractional-fde": "Fractional Forward Deployed Engineer",
   "fractional-caio-vs-fde": "Fractional CAIO vs FDE",
+  "ai-audit": "AI Audit",
+  "funding-advisory": "Funding Advisory",
   "institute-for-ai-adoption": "The Institute for AI Adoption",
   "blog": "Blog & Articles",
 };
@@ -164,21 +165,16 @@ const personNode: Record<string, any> = {
   "sameAs": [
     "https://www.linkedin.com/in/richardmckellar",
     "https://github.com/therealmckellar",
-    "https://calendar.mckellar.dev/richard/30min",
-  ],
-  "hasCredential": [
-    {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "Leadership History",
-      "name": "Former Vice President & Executive Board Member, Whetstone Holdings",
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "Capital Deployment",
-      "name": "$100M+ Personally Funded MCA & Revenue-Based Financing Transactions",
-    },
   ],
   "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "AI Audit",
+      "url": `${siteUrl}/ai-audit`,
+      "price": "999",
+      "priceCurrency": "USD",
+      "description": "Fixed-price audit of one workflow in one system, delivered in 5 to 7 days.",
+    },
     {
       "@type": "Offer",
       "name": "Fractional Chief AI Officer (CAIO)",
@@ -200,14 +196,14 @@ const personNode: Record<string, any> = {
     {
       "@type": "Offer",
       "name": "Commercial Lending & MCA Platform Advisory",
-      "url": `${siteUrl}/ventures`,
+      "url": `${siteUrl}/funding-advisory`,
       "description": "Direct lending setup, underwriting refinement, syndication, and brokerage growth advisory.",
     },
   ],
 };
 
 const organizationNode: Record<string, any> = {
-  "@type": ["Organization", "ProfessionalService"],
+  "@type": "Organization",
   "@id": ORG_ID,
   "name": "McKellar.dev — Richard McKellar Advisory",
   "url": siteUrl,
@@ -232,11 +228,6 @@ const websiteNode: Record<string, any> = {
   "name": "Richard McKellar | mckellar.dev",
   "url": siteUrl,
   "publisher": { "@id": PERSON_ID },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": `${siteUrl}/blog?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
 };
 
 const breadcrumbNode: Record<string, any> = {
@@ -344,12 +335,7 @@ const unifiedJsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
     <meta name="author" content="Richard McKellar" />
-    <meta name="geo.region" content="US-NJ" />
-    <meta name="geo.placename" content="Morristown" />
-    <meta name="geo.position" content="40.7968;-74.4815" />
-    <meta name="ICBM" content="40.7968, -74.4815" />
 
     <link rel="canonical" href={canonicalURL} />
     <meta
@@ -379,13 +365,31 @@ const unifiedJsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content="Richard McKellar — Fractional Chief AI Officer & Commercial Funding Executive in Morristown, NJ" />
 
-    <!-- Google Fonts: Space Grotesk + Inter + JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Google Fonts: Space Grotesk + Inter + JetBrains Mono.
+         Loaded without blocking first paint: the stylesheet is requested as a
+         non-matching media type and switched on once it arrives. Text shows in
+         the system fallback first (font-display: swap). -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      id="gfonts"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      media="print"
     />
+    <script is:inline>
+      (function () {
+        var l = document.getElementById('gfonts');
+        if (!l) return;
+        function on() { l.media = 'all'; }
+        if (l.sheet) on(); else l.addEventListener('load', on);
+      })();
+    </script>
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      />
+    </noscript>
 
     <!-- Prevent theme FOUC -->
     <script is:inline>
@@ -417,6 +421,45 @@ const unifiedJsonLd = {
         window.__pendingInquiry = detail;
         window.dispatchEvent(new CustomEvent('open-inquiry', { detail: detail }));
       });
+    </script>
+
+    <!-- Conversion event: booking-link clicks. Pushes `book_call_click` to the GTM
+         dataLayer with the page path and where on the page the link sat. Location is
+         the link's (or an ancestor's) data-cta-location, else the nearest landmark.
+         `generate_lead` (form submit) is pushed by the inquiry modal, not here. -->
+    <script is:inline>
+      (function () {
+        function locationOf(link) {
+          var tagged = link.closest('[data-cta-location]');
+          if (tagged) return tagged.getAttribute('data-cta-location');
+          if (link.closest('[role="dialog"], dialog')) return 'modal';
+          if (link.closest('footer')) return 'footer';
+          if (link.closest('nav, header')) return 'header';
+          var section = link.closest('section[id], section[aria-label], aside[aria-label], article');
+          if (section) {
+            return (section.id || section.getAttribute('aria-label') || section.tagName)
+              .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+          }
+          return 'body';
+        }
+        function onClick(e) {
+          if (e.type === 'auxclick' && e.button !== 1) return;
+          var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!link) return;
+          var host = '';
+          try { host = new URL(link.href, location.href).hostname; } catch (err) { return; }
+          if (host !== 'calendar.mckellar.dev') return;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'book_call_click',
+            page_path: location.pathname,
+            link_location: locationOf(link),
+            link_text: ((link.textContent || '').replace(/\s+/g, ' ').trim() || link.getAttribute('aria-label') || '').slice(0, 80),
+          });
+        }
+        document.addEventListener('click', onClick, true);
+        document.addEventListener('auxclick', onClick, true);
+      })();
     </script>
 
     <!-- Unified Schema.org @graph JSON-LD -->
@@ -490,12 +533,7 @@ const unifiedJsonLd = {
               <ul class="flex flex-col gap-2 text-xs">
                 <li>
                   <a href="/richard-mckellar" class="text-on-surface-muted hover:text-on-surface transition-colors no-underline font-medium">
-                    Richard McKellar — Full Profile
-                  </a>
-                </li>
-                <li>
-                  <a href="/about" class="text-on-surface-muted hover:text-on-surface transition-colors no-underline">
-                    Bio &amp; Work History
+                    Profile &amp; Work History
                   </a>
                 </li>
                 <li>
@@ -521,6 +559,11 @@ const unifiedJsonLd = {
               <p class="section-label">Services &amp; Writing</p>
               <ul class="flex flex-col gap-2 text-xs">
                 <li>
+                  <a href="/ai-audit" class="text-on-surface-muted hover:text-on-surface transition-colors no-underline">
+                    $999 AI Audit
+                  </a>
+                </li>
+                <li>
                   <a href="/fractional-caio" class="text-on-surface-muted hover:text-on-surface transition-colors no-underline">
                     Fractional Chief AI Officer (CAIO)
                   </a>
@@ -533,6 +576,11 @@ const unifiedJsonLd = {
                 <li>
                   <a href="/fractional-caio-vs-fde" class="text-on-surface-muted hover:text-on-surface transition-colors no-underline">
                     Fractional CAIO vs FDE
+                  </a>
+                </li>
+                <li>
+                  <a href="/funding-advisory" class="text-on-surface-muted hover:text-on-surface transition-colors no-underline">
+                    MCA &amp; Funding Advisory
                   </a>
                 </li>
                 <li>

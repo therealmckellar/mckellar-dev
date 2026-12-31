@@ -1,28 +1,28 @@
 ---
-title: "CRM Architecture for MCA & Direct Funding Operations"
-seoTitle: "CRM Architecture for MCA Operations | Richard McKellar"
-description: "How Richard McKellar designs Salesforce and custom CRM pipelines for MCA funders and ISOs — from syndication tracking and renewals to automated deal routing."
+title: "MCA CRM Setup: How to Structure Salesforce for Funders and ISOs"
+seoTitle: "MCA CRM Setup: Salesforce for Funders & ISOs"
+description: "How to structure a CRM for MCA funders and ISO shops: merchant accounts vs. submissions, ISO attribution, stipulation tracking, commissions, renewals, and syndication splits."
 date: "June 10, 2026"
-dateModified: "November 16, 2026"
+dateModified: "December 30, 2026"
 category: "funding"
 readTime: "6 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "CRM Architecture"
   - "MCA Operations"
   - "My Commercial Funding"
   - "ISO Channel"
 keywords:
   - "MCA CRM setup buildout"
-  - "Richard McKellar MCA CRM"
   - "commercial lending Salesforce HubSpot"
   - "ISO commission tracking CRM"
 ---
 
-A commercial funding brokerage or direct lender needs more than access to capital. Once deal flow picks up across multiple ISOs, sales reps, and syndication partners, the CRM becomes the financial spine of the entire business. When companies try to stretch generic sales pipelines or disconnected spreadsheets to run Merchant Cash Advance (MCA) and revenue-based financing (RBF) operations, things fall apart quickly: deals get double-submitted, renewal windows get missed, commission splits turn into manual headaches, and underwriters spend half their day chasing missing documents.
+A CRM for an MCA funder or ISO shop needs four things a standard sales pipeline does not have: a merchant account that holds many submissions and renewals, ISO intake with duplicate protection, underwriting stages that track stipulations, and commission and renewal tracking tied to each funded deal.
 
-Across 15+ years in alternative business lending—from helping lead platform growth at Whetstone Holdings (Everest Funding, Vader Funding, Granite Mountain Funding) with over $100M+ personally funded to directing revenue operations today as CRO of My Commercial Funding—I have seen that clean CRM architecture directly determines unit economics and team speed. You can read more about that background on my [profile page](/richard-mckellar) and [ventures overview](/ventures).
+Once deal flow picks up across multiple ISOs, sales reps, and syndication partners, the CRM becomes the financial spine of the business. Stretch a generic sales pipeline or a set of spreadsheets to cover MCA and revenue-based financing (RBF) and the same problems show up: deals get double-submitted, renewal windows get missed, commission splits turn manual, and underwriters chase missing documents.
+
+I have seen this across 15+ years in alternative business lending, at Whetstone Holdings (Everest Funding, Vader Funding, Granite Mountain Funding) and now as CRO of My Commercial Funding. More on that background is on my [profile page](/richard-mckellar), and help with this kind of buildout is part of [funding advisory](/funding-advisory).
 
 ## Why Out-of-the-Box CRMs Break in Alternative Lending
 

@@ -1,28 +1,28 @@
 ---
-title: "Workflow Audits: Mapping Automated Lead Triage Pipelines"
-seoTitle: "Workflow Audits & Lead Triage AI | Richard McKellar"
-description: "How Richard McKellar maps manual sales and ops handoffs, audits pipeline delays, and wires real-time AI lead triage into your existing CRM."
+title: "How to Run an AI Workflow Audit: Map the Handoffs Before You Automate"
+seoTitle: "How to Run an AI Workflow Audit Before You Automate"
+description: "An AI workflow audit in three steps: time every manual touchpoint, separate rule-based steps from AI judgment, and wire triage into the tools your team already uses."
 date: "June 15, 2026"
-dateModified: "November 16, 2026"
+dateModified: "December 30, 2026"
 category: "ai"
 readTime: "6 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "Workflow Audits"
   - "Lead Triage"
   - "Fractional FDE"
   - "CRM Automation"
 keywords:
   - "workflow audit AI lead triage"
-  - "Richard McKellar workflow automation"
   - "automated lead routing CRM"
   - "Forward Deployed Engineer audit"
 ---
 
-In most mid-market businesses, deals rarely stall because the team lacks leads. They stall in the messy gap between when an inquiry arrives and when the right person actually responds with complete context. A prospect fills out a form, replies to an email thread, or gets referred through a partner channel—and then the record sits untouched for hours while someone manually checks inboxes, copies notes into spreadsheets, and tries to figure out which rep owns the account.
+An AI workflow audit maps one process end to end before anything is automated. It has three steps: time every manual touchpoint, decide which steps are fixed rules and which need AI judgment, and wire the result into the tools your team already uses. Lead intake is a good first candidate because the delays are easy to see.
 
-When I run an operational workflow audit from Morristown, NJ through my [Fractional Forward Deployed Engineer (FDE)](/fractional-fde) practice, the very first thing I look at is not the AI model. It is the handoff latency between tools. Speed-to-lead and clean routing almost always produce faster financial wins than building a flashy chatbot.
+In most mid-market businesses, deals do not stall for lack of leads. They stall between the moment an inquiry arrives and the moment the right person responds with full context. A prospect fills out a form or replies to an email, and the record sits for hours while someone checks inboxes, copies notes into spreadsheets, and works out which rep owns the account.
+
+When I run a workflow audit through my [Fractional Forward Deployed Engineer (FDE)](/fractional-fde) practice or the fixed-price [$999 AI Audit](/ai-audit), the first thing I look at is not the AI model. It is the handoff latency between tools. Speed-to-lead and clean routing almost always pay back faster than a chatbot.
 
 ## Why Lead Pipelines Break as Volume Grows
 
@@ -36,7 +36,7 @@ At [My Commercial Funding](https://mycommercialfunding.com) and earlier during m
 
 ## How an Operational Workflow Audit Works
 
-Before writing a single automation rule, we map one high-friction workflow end to end—often starting with a focused [5-to-7 day $999 AI Audit](/fractional-caio-vs-fde) around one system and one bottleneck.
+Before writing a single automation rule, we map one high-friction workflow end to end—often starting with a focused [5-to-7 day $999 AI Audit](/ai-audit) around one system and one bottleneck.
 
 ### Step 1: Time Every Manual Touchpoint
 We shadow the people actually doing the work: sales ops, intake coordinators, and account reps. Every copy-paste step, lookup across tabs, and Slack follow-up gets logged with real timestamps so we know whether delay lives in parsing, enrichment, routing, or follow-up.
@@ -52,6 +52,6 @@ Nobody wants another dashboard to check. Good triage runs quietly behind the sce
 
 ## Shadow Mode First, Guardrails Always
 
-Whenever [Richard McKellar](/richard-mckellar) deploys automated triage for a client stack, the system starts in **shadow mode** with human review. That lets managers compare automated classification and priority scores against how senior reps handle edge cases. Within a couple of weeks, teams spot edge-case rules cleanly, eliminate manual re-entry, and lock in reliable SLAs measured in minutes instead of hours.
+Whenever I deploy automated triage for a client stack, the system starts in **shadow mode** with human review. That lets managers compare automated classification and priority scores against how senior reps handle edge cases. Within a couple of weeks, teams spot edge-case rules cleanly, eliminate manual re-entry, and lock in reliable SLAs measured in minutes instead of hours.
 
 Whether you need clear leadership prioritization via a [90-day C.A.P.™ Operating Model](/fractional-caio) or hands-on integration inside your live CRM, fixing lead triage is one of the fastest ways to make AI pay for itself in real revenue. Review concrete build examples in our [case studies](/case-studies) or reach out to map your highest-friction intake flow.

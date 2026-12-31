@@ -1,28 +1,28 @@
 ---
-title: "AI Agent Adoption: Resolving Friction in Underwriting Operations"
-seoTitle: "AI Underwriting Agents for Lending | Richard McKellar"
-description: "How Richard McKellar uses context-aware AI agents to automate MCA bank statement parsing, risk triage, and CRM updates without replacing underwriters."
+title: "AI for MCA Underwriting: Automating Bank Statement Review and Deal Triage"
+seoTitle: "AI for MCA Underwriting: Bank Statement Review & Triage"
+description: "What AI should and should not automate in MCA underwriting: completeness checks, bank statement extraction, risk flags, and CRM updates, with underwriters making the credit decision."
 date: "June 25, 2026"
-dateModified: "November 16, 2026"
+dateModified: "December 30, 2026"
 category: "ai"
 readTime: "6 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "AI Underwriting"
   - "MCA"
   - "My Commercial Funding"
   - "Fractional FDE"
 keywords:
   - "AI underwriting agents MCA"
-  - "Richard McKellar AI underwriting"
   - "automated bank statement underwriting AI"
   - "commercial lending AI triage"
 ---
 
-As commercial lending and Merchant Cash Advance (MCA) platforms grow, underwriting capacity almost always becomes the limiting factor. Sales teams and ISO partners can generate hundreds of submissions a day, yet deal packages still arrive as uneven mixes of multi-page bank statement PDFs, blurry scans, partial applications, and free-text email notes from brokers. Traditional underwriting queues stall because skilled analysts spend 70% of their day formatting numbers, cross-checking balances, and typing summaries back into the CRM instead of making real credit decisions.
+AI is most useful in MCA underwriting before the credit decision, not in place of it. An agent can check a submission for missing pages, pull balances, NSF events, and existing MCA debits out of bank statements, flag files that fall outside your credit box, and write the results into the CRM. The underwriter still decides.
 
-Over 15+ years in alternative finance—from scaling direct lending infrastructure at Whetstone Holdings to leading revenue architecture at [My Commercial Funding](https://mycommercialfunding.com)—I have watched teams repeatedly try to fix underwriting speed by adding headcount alone. Adding staff helps temporarily, until the next submission spike resets the queue. Deploying focused, context-aware AI agents solves the underlying bottleneck directly.
+As commercial lending and Merchant Cash Advance (MCA) platforms grow, underwriting capacity is usually what limits them. Sales teams and ISO partners can send hundreds of submissions a day, and the packages arrive as multi-page bank statement PDFs, blurry scans, partial applications, and free-text broker notes. Analysts end up formatting numbers and retyping summaries instead of making credit decisions.
+
+Over 15+ years in alternative finance, from Whetstone Holdings to my current role at [My Commercial Funding](https://mycommercialfunding.com), I have watched teams try to fix underwriting speed with headcount alone. It helps until the next submission spike. Focused AI agents address the bottleneck itself.
 
 ## What Good AI Underwriting Actually Automates
 

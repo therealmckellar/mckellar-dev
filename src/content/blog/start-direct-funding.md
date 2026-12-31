@@ -1,28 +1,28 @@
 ---
-title: "Starting and Scaling as a Direct Funding Company"
-seoTitle: "Scaling a Direct Funding Company | Richard McKellar"
-description: "Strategies for transitioning from an MCA brokerage to direct lending — covering syndication, risk grading, CRM workflows, and warehouse capital."
+title: "How to Go From MCA Broker to Direct Funder"
+seoTitle: "How to Go From MCA Broker to Direct Funder"
+description: "What changes when an MCA brokerage becomes a direct funder: risk grading before volume, syndication mechanics, a connected CRM and servicing ledger, and AI-assisted underwriting."
 date: "June 20, 2026"
-dateModified: "November 16, 2026"
+dateModified: "December 30, 2026"
 category: "funding"
 readTime: "6 min read"
 author: "Richard McKellar"
 tags:
-  - "Richard McKellar"
   - "Direct Funding"
   - "MCA"
   - "Whetstone Holdings"
   - "My Commercial Funding"
 keywords:
   - "starting scaling direct funding company"
-  - "Richard McKellar direct lending"
   - "MCA brokerage to direct funder"
   - "commercial lending syndication capital"
 ---
 
-Moving from an MCA brokerage model to a direct funding platform is one of the biggest structural leaps in alternative business finance. Brokerages scale with relatively low balance-sheet risk and lean overhead, earning commissions by placing paper with external funders. Becoming a direct funder unlocks stronger long-term margins, control over your own credit box, recurring renewal economics, and lasting portfolio enterprise value—but it also exposes you directly to capital allocation, underwriting discipline, servicing, and default risk.
+Going from MCA broker to direct funder means taking on what your funders used to carry: capital allocation, underwriting discipline, servicing, and default risk. Four things should be in place before you chase volume: a clean risk grading model, syndication mechanics, a CRM connected to underwriting and the servicing ledger, and enough underwriting capacity to keep pace.
 
-Having helped build and scale direct lending infrastructure as Vice President and Executive Board Member at Whetstone Holdings (DBA Everest Funding, Vader Funding, and Granite Mountain Funding) and now leading revenue strategy as CRO at My Commercial Funding, I have worked closely on both sides of the table. Here are the foundational pieces that separate durable direct funders from shops that overextend in their first six months. Read more about my background on [mckellar.dev/richard-mckellar](/richard-mckellar) and [ventures](/ventures).
+The reward is real. A direct funder gets stronger long-term margins, control over its own credit box, recurring renewal economics, and lasting portfolio value. A brokerage, by contrast, scales with low balance-sheet risk and lean overhead by earning commissions on deals placed with outside funders.
+
+I have worked on both sides: building direct lending infrastructure as Vice President and Executive Board Member at Whetstone Holdings (DBA Everest Funding, Vader Funding, and Granite Mountain Funding), and now leading revenue strategy as CRO at My Commercial Funding. These are the pieces that separate durable direct funders from shops that overextend in their first six months. If you want help with the transition, see [funding advisory](/funding-advisory).
 
 ## 1. Establish Clean Risk Grading Before Chasing Volume
 
@@ -55,4 +55,4 @@ Integrating your [CRM architecture](/blog/crm-setup-buildout), underwriting chec
 
 Today's direct funders have a major advantage over shops built ten years ago: you no longer need a massive back-office headcount just to pre-screen incoming bank statements and broker packets. Deploying practical [AI underwriting triage](/blog/ai-underwriting) and automated ISO notifications lets experienced underwriters focus strictly on credit decisions and merchant calls rather than manual PDF transcription.
 
-If you are planning a brokerage-to-direct transition, tightening syndication workflows, or scaling an established ISO desk, [schedule a conversation](/case-studies) to walk through what works in practice.
+If you are planning a brokerage-to-direct transition, tightening syndication workflows, or scaling an established ISO desk, [book a 30-minute call](https://calendar.mckellar.dev/richard/30min) or see [funding advisory](/funding-advisory) to walk through what works in practice.

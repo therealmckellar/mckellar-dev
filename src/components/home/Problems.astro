@@ -1,0 +1,20 @@
+---
+const problems = [
+  { title: 'The pilot demoed well and never shipped', body: 'Nobody owns logins, error handling, audit trails or the connection to your production CRM and ERP.' },
+  { title: 'People retype the same data all day', body: 'Deals, orders and leads get copied between email, spreadsheets and several tools that do not talk to each other.' },
+  { title: 'Finance wants to see the return', body: 'Without a baseline and decision gates, AI spend looks discretionary and gets cut.' },
+  { title: 'Leads wait while someone sorts the inbox', body: 'Inquiries arrive from forms, email and partners, then sit until someone works out who owns them.' },
+];
+---
+
+<section class="home-split" aria-labelledby="problems-h">
+  <h2 id="problems-h" class="home-h2">Where AI projects get stuck</h2>
+  <ul class="home-rows">
+    {problems.map((p) => (
+      <li>
+        <h3 class="home-h3">{p.title}</h3>
+        <p>{p.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>

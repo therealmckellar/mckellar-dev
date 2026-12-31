@@ -7,15 +7,16 @@ interface NavigationProps {
 
 const ABOUT_LINKS = [
   { label: 'Richard McKellar Profile', sub: 'Overview, Experience & Credentials', href: '/richard-mckellar' },
-  { label: 'Full Bio & Background', sub: '15+ Years in Lending & AI', href: '/about' },
   { label: 'Speaking & Media Kit', sub: 'Talks, Podcasts & Official Bios', href: '/speaking-and-media' },
 ]
 
 const SERVICES_LINKS = [
+  { label: '$999 AI Audit', sub: 'One Workflow, One System', href: '/ai-audit' },
   { label: 'Fractional CAIO', sub: '90-Day C.A.P.™ AI Roadmap', href: '/fractional-caio' },
   { label: 'Fractional FDE', sub: 'Hands-On AI Stack Builds', href: '/fractional-fde' },
   { label: 'CAIO vs FDE', sub: 'Which One Fits Your Team?', href: '/fractional-caio-vs-fde' },
   { label: 'Institute for AI Adoption', sub: 'Company & Agency AI Training', href: '/institute-for-ai-adoption' },
+  { label: 'Funding Advisory', sub: 'Lenders, ISOs & Borrowers', href: '/funding-advisory' },
 ]
 
 const normalizePath = (p: string): string => {
@@ -71,8 +72,10 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
     }
   }, [])
 
-  const isAboutActive = ['/richard-mckellar', '/about', '/speaking-and-media'].includes(activePath)
+  const isAboutActive = ['/richard-mckellar', '/speaking-and-media'].includes(activePath)
   const isServicesActive = [
+    '/ai-audit',
+    '/funding-advisory',
     '/fractional-caio',
     '/fractional-fde',
     '/fractional-caio-vs-fde',
@@ -90,13 +93,13 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
         {/* Brand */}
         <a
           href="/"
-          className="font-display font-bold text-base sm:text-lg text-on-surface flex items-center gap-2.5 group cursor-pointer no-underline text-left flex-shrink-0"
+          className="min-h-[44px] font-display font-bold text-base sm:text-lg text-on-surface flex items-center gap-2.5 group cursor-pointer no-underline text-left flex-shrink-0"
         >
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center shadow-neon-primary transition-transform group-hover:scale-105 border border-indigo-400/30">
             <span className="font-mono text-xs text-white font-bold tracking-tight">RM</span>
           </div>
           <div className="flex flex-col leading-none">
-            <span className="tracking-tight text-sm sm:text-[15px] font-bold">Richard McKellar</span>
+            <span className="tracking-tight text-sm sm:text-[15px] font-bold whitespace-nowrap">Richard McKellar</span>
             <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-on-surface-subtle hidden sm:inline mt-0.5">
               mckellar.dev
             </span>
@@ -110,7 +113,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
             <div className="flex items-center">
               <a
                 href="/richard-mckellar"
-                className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all pl-3 pr-1.5 py-2 rounded-l-lg no-underline ${
+                className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all pl-3 pr-1.5 min-h-[44px] flex items-center py-2 rounded-l-lg no-underline ${
                   isAboutActive ? 'text-on-surface bg-[var(--color-surface-hover)]' : 'text-on-surface-muted'
                 }`}
               >
@@ -119,7 +122,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
               <button
                 type="button"
                 onClick={() => setOpenMenu((m) => (m === 'about' ? null : 'about'))}
-                className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all pr-2.5 pl-1 py-2 rounded-r-lg cursor-pointer bg-transparent border-0 ${
+                className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all pr-2.5 pl-1 min-h-[44px] flex items-center py-2 rounded-r-lg cursor-pointer bg-transparent border-0 ${
                   isAboutActive ? 'text-on-surface' : 'text-on-surface-muted'
                 }`}
                 aria-label="Toggle About menu"
@@ -158,7 +161,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
             <button
               type="button"
               onClick={() => setOpenMenu((m) => (m === 'services' ? null : 'services'))}
-              className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 py-2 rounded-lg flex items-center gap-1 cursor-pointer bg-transparent border-0 ${
+              className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 min-h-[44px] flex items-center py-2 rounded-lg flex items-center gap-1 cursor-pointer bg-transparent border-0 ${
                 isServicesActive ? 'text-on-surface bg-[var(--color-surface-hover)]' : 'text-on-surface-muted'
               }`}
               aria-expanded={openMenu === 'services'}
@@ -193,7 +196,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
 
           <a
             href="/ventures"
-            className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 py-2 rounded-lg no-underline ${
+            className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 min-h-[44px] flex items-center py-2 rounded-lg no-underline min-h-[44px] flex items-center ${
               activePath === '/ventures' ? 'text-on-surface bg-[var(--color-surface-hover)]' : 'text-on-surface-muted'
             }`}
           >
@@ -202,7 +205,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
 
           <a
             href="/case-studies"
-            className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 py-2 rounded-lg no-underline ${
+            className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 min-h-[44px] flex items-center py-2 rounded-lg no-underline min-h-[44px] flex items-center ${
               activePath === '/case-studies' ? 'text-on-surface bg-[var(--color-surface-hover)]' : 'text-on-surface-muted'
             }`}
           >
@@ -211,7 +214,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
 
           <a
             href="/blog"
-            className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 py-2 rounded-lg no-underline ${
+            className={`text-xs font-semibold hover:bg-[var(--color-surface-hover)] hover:text-on-surface transition-all px-3 min-h-[44px] flex items-center py-2 rounded-lg no-underline min-h-[44px] flex items-center ${
               activePath.startsWith('/blog') ? 'text-on-surface bg-[var(--color-surface-hover)]' : 'text-on-surface-muted'
             }`}
           >
@@ -224,7 +227,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
           <button
             type="button"
             onClick={() => openInquiry({ subject: 'Advisory Discussion', source: 'nav-desktop' })}
-            className="text-xs font-semibold text-on-surface bg-[var(--color-accent-dim)] hover:bg-indigo-500/20 transition-all px-3.5 py-2 rounded-lg border border-indigo-500/30 cursor-pointer"
+            className="text-xs font-semibold text-on-surface bg-[var(--color-accent-dim)] hover:bg-indigo-500/20 transition-all px-3.5 min-h-[44px] flex items-center py-2 rounded-lg border border-indigo-500/30 cursor-pointer"
           >
             Contact
           </button>
@@ -232,7 +235,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
           <button
             type="button"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="text-on-surface-muted hover:text-on-surface hover:bg-[var(--color-surface-hover)] p-2 rounded-lg transition-all flex items-center justify-center cursor-pointer w-9 h-9 bg-transparent border border-[var(--color-border)]"
+            className="text-on-surface-muted hover:text-on-surface hover:bg-[var(--color-surface-hover)] p-2 rounded-lg transition-all flex items-center justify-center cursor-pointer w-11 h-11 bg-transparent border border-[var(--color-border)]"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -259,18 +262,19 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
 
         {/* Mobile / Tablet Controls */}
         <div className="flex lg:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={() => openInquiry({ subject: 'Advisory Discussion', source: 'nav-mobile-bar' })}
-            className="hidden sm:inline-flex text-xs font-semibold text-on-surface bg-[var(--color-accent-dim)] px-3 py-1.5 rounded-lg border border-indigo-500/30 cursor-pointer"
+          <a
+            href="https://calendar.mckellar.dev/richard/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="exec-btn-primary !py-2 !px-3 !text-xs no-underline whitespace-nowrap"
           >
-            Contact
-          </button>
+            Book a call
+          </a>
 
           <button
             type="button"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="text-on-surface-muted hover:text-on-surface hover:bg-[var(--color-surface-hover)] p-2 rounded-lg transition-all flex items-center justify-center cursor-pointer w-9 h-9 bg-transparent border border-[var(--color-border)]"
+            className="text-on-surface-muted hover:text-on-surface hover:bg-[var(--color-surface-hover)] p-2 rounded-lg transition-all flex items-center justify-center cursor-pointer w-11 h-11 bg-transparent border border-[var(--color-border)]"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
             {theme === 'dark' ? (
@@ -287,7 +291,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-on-surface p-2 rounded-lg glass-button w-9 h-9 flex items-center justify-center"
+            className="text-on-surface p-2 rounded-lg glass-button w-11 h-11 flex items-center justify-center"
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -309,7 +313,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
           style={{ backgroundColor: 'var(--color-dropdown-bg)', borderTop: '1px solid var(--color-border)' }}
         >
           <div className="flex flex-col gap-1">
-            <span className="px-3 text-[10px] font-mono uppercase tracking-[0.14em] text-on-surface-subtle">
+            <span className="px-3 text-xs font-semibold text-on-surface-subtle">
               About Richard
             </span>
             {ABOUT_LINKS.map((item) => (
@@ -317,26 +321,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline flex items-center justify-between"
-              >
-                <span>{item.label}</span>
-                <span className="text-[10px] font-mono text-on-surface-subtle">{item.href}</span>
-              </a>
-            ))}
-          </div>
-
-          <div className="rule" />
-
-          <div className="flex flex-col gap-1">
-            <span className="px-3 text-[10px] font-mono uppercase tracking-[0.14em] text-on-surface-subtle">
-              Services
-            </span>
-            {SERVICES_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline"
+                className="min-h-[44px] flex items-center text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline"
               >
                 {item.label}
               </a>
@@ -346,13 +331,31 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath = '/' }) => {
           <div className="rule" />
 
           <div className="flex flex-col gap-1">
-            <a href="/ventures" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline">
+            <span className="px-3 text-xs font-semibold text-on-surface-subtle">
+              Services
+            </span>
+            {SERVICES_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="min-h-[44px] flex items-center text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="rule" />
+
+          <div className="flex flex-col gap-1">
+            <a href="/ventures" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline">
               Ventures
             </a>
-            <a href="/case-studies" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline">
+            <a href="/case-studies" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline">
               Case Studies
             </a>
-            <a href="/blog" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline">
+            <a href="/blog" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center text-sm font-medium text-on-surface py-2 px-3 rounded-lg hover:bg-[var(--color-surface-hover)] no-underline">
               Blog
             </a>
           </div>

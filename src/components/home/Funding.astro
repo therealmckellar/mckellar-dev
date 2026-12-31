@@ -1,0 +1,31 @@
+---
+// Second track. Move <Funding /> in index.astro to change where it sits.
+const help = [
+  { title: 'Starting direct lending', body: 'Launch, underwriting and risk models.', cta: 'Ask about lending setup', subject: 'Direct Lending Setup Advisory', source: 'home-direct-lending' },
+  { title: 'Growing a brokerage or ISO', body: 'Operations and sales channels.', cta: 'Ask about brokerage growth', subject: 'Brokerage Operations Advisory', source: 'home-brokerage' },
+  { title: 'Reviewing a funding offer', body: 'A read on your loan terms before you sign. I am CRO of My Commercial Funding, so weigh that.', cta: 'Ask for an offer review', subject: 'Borrower-Side Funding Offer Review', source: 'home-borrower-review' },
+];
+---
+
+<section id="capital-advisory" class="home-funding" aria-labelledby="funding-h">
+  <div class="flex flex-col items-start gap-3">
+    <h2 id="funding-h" class="home-h2">Commercial funding advisory</h2>
+    <p class="home-sub">
+      A separate practice from the AI work, for direct lenders, brokerages and business owners. It draws on 15+ years in alternative lending, including warehouse lines and syndication.
+    </p>
+  </div>
+  <ul>
+    {help.map((h) => (
+      <li>
+        <h3 class="home-h3">{h.title}</h3>
+        <p>{h.body}</p>
+        <button type="button" class="home-link home-textbtn home-link-gold" data-inquiry-subject={h.subject} data-inquiry-source={h.source}>{h.cta}</button>
+      </li>
+    ))}
+  </ul>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <button type="button" class="exec-btn-gold home-btn" data-inquiry-subject="Capital & Advisory Inquiry" data-inquiry-source="home-capital-advisory">Ask about funding advisory</button>
+    <a href="/funding-advisory" class="home-link home-link-gold">How funding advisory works</a>
+    <a href="https://mycommercialfunding.com" target="_blank" rel="me author noopener noreferrer" id="link-my-commercial-funding" class="home-link home-link-gold">Visit My Commercial Funding</a>
+  </div>
+</section>
