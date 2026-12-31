@@ -918,7 +918,7 @@ export async function getUserAccount(email: string): Promise<UserAccount | null>
     }
 }
 
-export async function createUserAccount(email: string, password: string): Promise<UserAccount> {
+export async function createUserAccount(email: string): Promise<UserAccount> {
     const key = email.toLowerCase().trim();
     const existing = await getUserAccount(key);
     if (existing) {
@@ -927,7 +927,6 @@ export async function createUserAccount(email: string, password: string): Promis
 
     const user: UserAccount = {
         email: key,
-        password,
         createdAt: new Date().toISOString(),
         connectedEmails: [key],
     };

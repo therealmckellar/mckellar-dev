@@ -107,7 +107,6 @@ export interface RegisterOpenResult {
 
 export interface UserAccount {
     email: string;
-    password: string;
     createdAt: string;
     connectedEmails: string[];
 }
